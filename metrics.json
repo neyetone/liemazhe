@@ -1,0 +1,15 @@
+{
+  "total_draws": 361,
+  "baseline_stats_only": {
+    "periods": 251,
+    "log_loss": 0.099625,
+    "hit16_rate": 0.3386,
+    "flat1600_pnl_odds47": -2100
+  },
+  "with_ganzhi_calendar": {
+    "periods": 251,
+    "log_loss": 0.099634,
+    "hit16_rate": 0.3426,
+    "flat1600_pnl_odds47": 2600
+  }
+}
