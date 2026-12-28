@@ -1,2229 +1,348 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>鹰眼通 · 组合过滤剥离器 v2.8</title>
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macsha 16碼回測與參考面板</title>
+  <style>
     :root {
-        --primary: #1D4ED8;
-        --primary-deep: #172554;
-        --primary-mid: #1E3A8A;
-        --accent: #B45309;
-        --accent-bg: #FFFBEB;
-        --accent-line: #FDE68A;
-        --success: #0F766E; 
-        --danger: #BE123C;  
-        --bg: #F7F7F5;
-        --card: #FFFFFF;
-        --line: #EAEAEA;
-        --line-strong: #D4D4D4;
-        --text: #1A1A1A;
-        --text-2: #4B5563;
-        --dim: #6B7280;
-        --cyan: #38BDF8;
-        --tg-blue: #229ED9;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --line: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --bad: #ef4444;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; }
     body {
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 15px;
-        user-select: none;
-    }
-
-    .terminal-container {
-        width: 100%;
-        max-width: 480px;
-        background: var(--card);
-        border-radius: 24px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 12px 40px -12px rgba(0,0,0,0.08);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .topbar {
-        padding: 16px 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--line);
-        background: var(--card);
-    }
-    .brand { font-size: 17px; font-weight: 900; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
-    .brand .main-name { color: var(--primary-deep); }
-    .brand .sub-name {
-        font-size: 11px; color: var(--primary);
-        font-family: "SF Mono", "JetBrains Mono", monospace;
-        border: 1px solid rgba(29,78,216,0.15);
-        padding: 2px 7px; border-radius: 5px;
-        background: rgba(29,78,216,0.05);
-        letter-spacing: 0.5px;
-    }
-    .status-indicator {
-        display: flex; align-items: center; gap: 6px;
-        font-size: 11px; color: var(--dim);
-        font-family: "SF Mono", monospace;
-    }
-    .status-indicator::before {
-        content: '';
-        width: 6px; height: 6px; border-radius: 50%;
-        background: var(--success);
-        box-shadow: 0 0 0 3px rgba(5,150,105,0.15);
-        animation: statusPulse 2.5s ease-in-out infinite;
-    }
-    @keyframes statusPulse {
-        0%, 100% { box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
-        50% { box-shadow: 0 0 0 5px rgba(5,150,105,0.05); }
-    }
-
-    .draw-section {
-        padding: 14px 20px 16px;
-        background: #FAFAF8;
-        border-bottom: 1px solid var(--line);
-    }
-    .draw-info {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 10px;
-    }
-    .draw-period {
-        font-size: 13px; font-weight: 700;
-        color: var(--primary-deep);
-        font-family: "SF Mono", monospace;
-        letter-spacing: 0.3px;
-    }
-    .draw-date {
-        font-size: 11px; color: var(--dim);
-        font-family: "SF Mono", monospace;
-    }
-    .draw-balls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 5px;
-        flex-wrap: wrap;
-    }
-
-    .ball-3d {
-        width: 30px; height: 30px; border-radius: 50%;
-        display: flex; justify-content: center; align-items: center;
-        font-size: 13px; font-weight: 900;
-        font-family: "SF Mono", monospace;
-        color: #fff;
-        box-shadow: inset -2px -2px 6px rgba(0,0,0,0.55), inset 2px 2px 4px rgba(255,255,255,0.35), 0 2px 4px rgba(0,0,0,0.15);
-        position: relative;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.55);
-        flex-shrink: 0;
-    }
-    .ball-3d::after {
-        content: ''; position: absolute; top: 15%; left: 20%;
-        width: 25%; height: 25%; border-radius: 50%;
-        background: rgba(255,255,255,0.55); filter: blur(1.5px);
-    }
-    .wave-red { background: radial-gradient(circle at 30% 30%, #ff7b7b, #b90000); }
-    .wave-blue { background: radial-gradient(circle at 30% 30%, #7bb3ff, #0033cc); }
-    .wave-green { background: radial-gradient(circle at 30% 30%, #6ee7b7, #007733); }
-    .ball-3d.special {
-        width: 34px; height: 34px; font-size: 14px;
-        box-shadow: inset -2px -2px 6px rgba(0,0,0,0.55), inset 2px 2px 4px rgba(255,255,255,0.35), 0 0 8px rgba(180, 83, 9, 0.45);
-        border: 1.5px solid var(--accent);
-        margin-left: 4px;
-    }
-    .plus-sign { color: var(--dim); font-size: 15px; font-weight: 700; margin: 0 2px; opacity: 0.6;}
-
-    .config-row {
-        display: flex;
-        gap: 8px;
-        padding: 14px 16px 10px;
-        background: var(--card);
-    }
-    .config-pill {
-        flex: 1;
-        position: relative;
-        min-width: 0;
-    }
-    .config-select {
-        width: 100%;
-        background: #F5F5F3;
-        border: 1px solid transparent;
-        color: var(--text);
-        font-size: 12px;
-        font-weight: 600;
-        padding: 9px 24px 9px 12px;
-        border-radius: 10px;
-        outline: none;
-        font-family: inherit;
-        cursor: pointer;
-        -webkit-appearance: none;
-        appearance: none;
-        transition: border-color 0.2s, background 0.2s;
-        text-overflow: ellipsis;
-    }
-    .config-select:focus { border-color: var(--primary); background: #fff; }
-    .config-pill::after {
-        content: '';
-        position: absolute;
-        right: 11px; top: 50%;
-        transform: translateY(-30%) rotate(45deg);
-        width: 5px; height: 5px;
-        border-right: 1.5px solid var(--dim);
-        border-bottom: 1.5px solid var(--dim);
-        pointer-events: none;
-    }
-    .lock-tag {
-        position: absolute;
-        top: -5px; right: -4px;
-        font-size: 10px;
-        background: var(--accent);
-        color: #fff;
-        padding: 1px 5px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-weight: 700;
-        display: none;
-        z-index: 2;
-        line-height: 1.4;
-    }
-
-    /* ===== 预测卡数量选择 ===== */
-    .cardcount-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 0 16px 12px;
-        background: var(--card);
-    }
-    .cc-label {
-        font-size: 11px; font-weight: 800; color: var(--text-2);
-        white-space: nowrap; letter-spacing: 0.3px;
-    }
-    .cc-pills { display: flex; gap: 6px; flex: 1; }
-    .cc-pill {
-        flex: 1;
-        padding: 7px 0;
-        border-radius: 9px;
-        border: 1px solid var(--line);
-        background: #F5F5F3;
-        color: var(--text-2);
-        font-size: 12px;
-        font-weight: 800;
-        font-family: "SF Mono", monospace;
-        cursor: pointer;
-        transition: all .15s;
-        line-height: 1;
-    }
-    .cc-pill:hover { background: #EDEDEA; }
-    .cc-pill.active {
-        background: var(--primary-deep);
-        color: #fff;
-        border-color: var(--primary-deep);
-        box-shadow: 0 3px 10px -4px rgba(23,37,84,.6);
-    }
-
-    .action-row {
-        display: flex;
-        gap: 8px;
-        padding: 0 16px 16px;
-    }
-    .btn-execute {
-        flex: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 13px;
-        background: var(--primary-deep);
-        color: #fff;
-        border: none;
-        border-radius: 12px;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        cursor: pointer;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
-        box-shadow: 0 4px 14px -4px rgba(23,37,84,0.5);
-        font-family: inherit;
-    }
-    .btn-execute:hover { background: var(--primary-mid); }
-    .btn-execute:active { transform: scale(0.97); box-shadow: 0 1px 6px -2px rgba(23,37,84,0.5); }
-    .btn-execute:disabled { opacity: 0.7; cursor: wait; }
-    .btn-execute .arrow { font-size: 15px; opacity: 0.7; transition: transform 0.2s; }
-    .btn-execute:hover .arrow { transform: translateX(2px); }
-
-    .btn-copy {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 13px;
-        background: #EFF6FF;
-        color: var(--primary);
-        border: 1px solid rgba(29,78,216,0.15);
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: all 0.2s;
-        font-family: inherit;
-        align-items: center;
-        line-height: 1;
-    }
-    .btn-copy:hover { background: #DBEAFE; }
-    .btn-copy:active { transform: scale(0.97); }
-    .btn-copy .icon { font-size: 14px; margin-bottom: 1px;}
-
-    .conclusion-card {
-        position: relative;
-        margin: 0 16px 12px;
-        padding: 18px 20px 16px;
-        border-radius: 20px;
-        background: linear-gradient(135deg, #1E1E1E 0%, #0A0A0A 100%);
-        color: #fff;
-        overflow: hidden;
-        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,255,255,0.05);
-    }
-    .conclusion-card::before {
-        content: '';
-        position: absolute; inset: 0;
-        background: radial-gradient(circle at 85% 10%, rgba(56,189,248,0.12), transparent 60%);
-        pointer-events: none;
-    }
-    .conc-radar {
-        position: absolute; top: 16px; right: 16px;
-        width: 56px; height: 56px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(56,189,248,0.35);
-        background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, rgba(56,189,248,0.0) 75%);
-        overflow: hidden;
-        z-index: 1;
-    }
-    .conc-radar::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; border: 1px dashed rgba(56,189,248,0.2); }
-    .conc-radar::after { content: ''; position: absolute; inset: 21px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.15); }
-    .conc-radar-sweep {
-        position: absolute; inset: 0; border-radius: 50%;
-        background: conic-gradient(from 0deg, rgba(56,189,248,0) 0deg, rgba(56,189,248,0) 250deg, rgba(56,189,248,0.85) 360deg);
-        animation: radarRotate 2.2s linear infinite;
-    }
-    .conc-radar-dot {
-        position: absolute; top: 50%; left: 50%;
-        width: 5px; height: 5px;
-        background: var(--cyan); border-radius: 50%;
-        transform: translate(-50%, -50%);
-        box-shadow: 0 0 8px var(--cyan);
-        animation: radarPulseCyan 1.6s ease-in-out infinite;
-        z-index: 2;
-    }
-    .conc-radar-blip {
-        position: absolute; width: 3px; height: 3px;
-        background: var(--cyan); border-radius: 50%;
-        box-shadow: 0 0 4px var(--cyan);
-        z-index: 1;
-    }
-    .conc-radar-blip.b1 { top: 26%; left: 62%; animation: blip 2.2s ease-in-out infinite; }
-    .conc-radar-blip.b2 { top: 66%; left: 36%; animation: blip 2.2s ease-in-out 1s infinite; }
-    @keyframes radarRotate { to { transform: rotate(360deg); } }
-    @keyframes radarPulseCyan { 0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--cyan); } 50% { opacity: 0.35; box-shadow: 0 0 14px var(--cyan); } }
-    @keyframes blip { 0%, 100% { opacity: 0; transform: scale(0.5); } 30%, 70% { opacity: 1; transform: scale(1); } }
-
-    .conc-content { position: relative; z-index: 2; }
-    .conc-label {
-        font-size: 11px; opacity: 0.7; letter-spacing: 1px;
-        font-weight: 600; margin-bottom: 10px;
-        display: flex; align-items: center; gap: 6px;
-    }
-    .conc-label .dot {
-        width: 5px; height: 5px;
-        background: var(--cyan); border-radius: 50%;
-        box-shadow: 0 0 6px var(--cyan);
-        animation: radarPulseCyan 1.6s ease-in-out infinite;
-        flex-shrink: 0;
-    }
-    .conc-value {
-        font-family: "SF Mono", "JetBrains Mono", monospace;
-        font-size: 26px; font-weight: 900;
-        letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 12px;
-        word-break: break-all; padding-right: 70px; min-height: 32px;
-        text-shadow: 0 2px 10px rgba(255,255,255,0.1);
-    }
-    .conc-value.locked { font-size: 20px; opacity: 0.5; letter-spacing: 4px; }
-    .conc-meta {
-        display: flex; gap: 18px; font-size: 12px; opacity: 0.85;
-        font-family: "SF Mono", monospace; margin-bottom: 8px;
-    }
-    .conc-meta b { color: var(--cyan); font-weight: 800; font-size: 13px; text-shadow: 0 0 8px rgba(56,189,248,0.3); }
-    .conc-extra {
-        display: flex; gap: 14px; flex-wrap: wrap;
-        font-size: 11px; opacity: 0.85;
-        font-family: "SF Mono", monospace;
-        margin-bottom: 12px;
-    }
-    .conc-extra b { color: var(--cyan); font-weight: 800; font-size: 12px; }
-    .conc-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 70px; }
-    .conc-tag {
-        font-size: 11px; padding: 3px 9px;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 999px;
-        font-family: "SF Mono", monospace;
-        color: rgba(255,255,255,0.9); white-space: nowrap;
-    }
-    .conc-tag b { color: #fff; font-weight: 700; }
-
-    .conc-detail-btn {
-        width: 100%; margin-top: 12px;
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 8px 12px;
-        background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 9px;
-        color: rgba(255,255,255,0.85);
-        font-size: 11px; font-weight: 700;
-        font-family: inherit; cursor: pointer;
-        transition: background .2s;
-    }
-    .conc-detail-btn:hover { background: rgba(255,255,255,0.1); }
-    .conc-detail {
-        max-height: 0; overflow: hidden; opacity: 0;
-        transition: max-height .35s ease, opacity .25s ease;
-    }
-    .conc-detail.open { max-height: 320px; opacity: 1; margin-top: 10px; }
-    .conc-detail .backtest-note { color: rgba(255,255,255,.72); }
-    .conc-detail .backtest-note b { color: #fff; }
-
-    .conc-footer {
-        position: relative; z-index: 2;
-        display: flex; justify-content: space-between; align-items: center;
-        margin-top: 14px; padding-top: 12px;
-        border-top: 1px solid rgba(255,255,255,0.1);
-        font-size: 11px; opacity: 0.75; font-family: "SF Mono", monospace;
-    }
-    .conc-watermark {
-        display: inline-block; background: rgba(253, 230, 138, 0.15); color: #FCD34D;
-        padding: 3px 8px; border-radius: 5px;
-        font-size: 10px; font-weight: 900; letter-spacing: 0.3px;
-        border: 1px solid rgba(253,230,138,0.3);
-    }
-
-    /* ===== 次级预测卡 ===== */
-    .sub-card {
-        margin: 0 16px 12px;
-        padding: 14px 16px 12px;
-        background: #FFFFFF;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        box-shadow: 0 2px 12px -8px rgba(0,0,0,0.18);
-        position: relative;
-    }
-    .sub-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .sub-rank {
-        font-size: 10px; font-weight: 900; color: var(--primary);
-        background: rgba(29,78,216,0.08);
-        border: 1px solid rgba(29,78,216,.15);
-        padding: 2px 7px; border-radius: 6px;
-        font-family: "SF Mono", monospace;
-        flex-shrink: 0;
-    }
-    .sub-title { font-size: 13px; font-weight: 800; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sub-count { font-size: 10px; color: var(--dim); font-family: "SF Mono", monospace; flex-shrink: 0; }
-    .sub-value {
-        font-family: "SF Mono", monospace;
-        font-size: 17px; font-weight: 900;
-        color: var(--danger); letter-spacing: -0.3px;
-        margin-bottom: 10px; word-break: break-all;
-        line-height: 1.25;
-    }
-    .sub-stats {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 5px;
-        margin-bottom: 10px;
-    }
-    .sub-stats > div {
-        background: #FAFAF8;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 6px 2px;
-        text-align: center;
-        min-width: 0;
-    }
-    .sub-stats span {
-        display: block; font-size: 9px; color: var(--dim);
-        margin-bottom: 3px; white-space: nowrap;
-    }
-    .sub-stats b {
-        font-size: 12px; font-family: "SF Mono", monospace;
-        font-weight: 900; color: var(--text);
-        display: block; overflow: hidden; text-overflow: ellipsis;
-    }
-    .detail-mini-btn {
-        width: 100%;
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 7px 10px;
-        background: #FAFAF8;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        font-size: 11px; color: var(--text-2); font-weight: 700;
-        cursor: pointer; font-family: inherit;
-        transition: background .15s;
-    }
-    .detail-mini-btn:hover { background: #F2F2EF; }
-    .sub-detail {
-        max-height: 0; overflow: hidden; opacity: 0;
-        transition: max-height .35s ease, opacity .25s ease;
-    }
-    .sub-detail.open { max-height: 300px; opacity: 1; margin-top: 8px; }
-
-    .backtest-strip { display: flex; flex-wrap: wrap; gap: 3px; }
-    .backtest-strip i { width: 9px; height: 9px; border-radius: 2px; display: block; }
-    .backtest-strip i.hit { background: var(--success); }
-    .backtest-strip i.miss { background: var(--danger); opacity: .85; }
-    .backtest-note {
-        font-size: 10px; color: var(--dim);
-        font-family: "SF Mono", monospace;
-        margin-top: 6px; line-height: 1.6;
-    }
-    .backtest-note b { color: var(--text-2); font-weight: 800; }
-
-    .detail-section { padding: 0 16px 16px; position: relative; }
-    .detail-toggle {
-        width: 100%; display: flex; justify-content: space-between; align-items: center;
-        padding: 12px 16px; background: #F5F5F3;
-        border: 1px solid var(--line); border-radius: 12px;
-        font-size: 13px; font-weight: 700; color: var(--text-2);
-        cursor: pointer; font-family: inherit; transition: background 0.2s;
-    }
-    .detail-toggle:hover { background: #EFEFEC; }
-    .toggle-arrow { font-size: 11px; transition: transform 0.3s ease; color: var(--dim); }
-    .detail-toggle.open .toggle-arrow { transform: rotate(180deg); }
-
-    .detail-list {
-        max-height: 0; overflow: hidden;
-        transition: max-height 0.6s cubic-bezier(0.2, 0, 0.1, 1), opacity 0.3s ease;
-        opacity: 0; padding-top: 0;
-    }
-    .detail-list.open { max-height: 6000px; opacity: 1; padding-top: 12px; }
-
-    .kill-list { display: flex; flex-direction: column; gap: 8px; }
-    .kill-item {
-        display: flex; justify-content: space-between; align-items: center;
-        gap: 10px;
-        padding: 14px 16px; background: var(--card);
-        border: 1px solid var(--line); border-radius: 14px;
-        transition: border-color 0.2s, background 0.2s;
-    }
-    .kill-item.core { border-left: 3px solid var(--accent); background: var(--accent-bg); border-color: var(--accent-line); border-left-color: var(--accent); }
-    .kill-item.low { opacity: 0.55; }
-    .kill-item.selected { border-color: var(--primary); background: #F0F5FF; }
-    .kill-info { flex: 1; min-width: 0; padding-right: 10px; }
-
-    .kill-title {
-        font-size: 13px; font-weight: 700; color: var(--text);
-        margin-bottom: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
-    .kill-title .rank-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); margin-right: 2px; flex-shrink: 0; }
-    .kill-item.core .rank-dot { background: var(--accent); }
-    .intersect-badge { font-size: 10px; background: rgba(29,78,216,0.08); color: var(--primary); padding: 1px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.3px; }
-
-    .kill-stat { 
-        font-size: 10px; color: var(--text-2); font-family: "SF Mono", monospace; 
-        display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
-    }
-    .kill-stat span { display: flex; align-items: center; gap: 2px; }
-    .stat-label { color: var(--dim); font-size: 10px; }
-    .stat-hit { color: var(--success); font-weight: 700; }
-    .stat-loss { color: var(--danger); font-weight: 700; }
-    .stat-rate { font-weight: 800; }
-
-    .kill-value {
-        font-family: "SF Mono", "JetBrains Mono", monospace;
-        font-size: 18px; font-weight: 900; color: var(--danger);
-        letter-spacing: -0.3px; text-align: right; max-width: 45%;
-        line-height: 1.25; padding-left: 10px; flex-shrink: 0;
-        word-break: break-all;
-    }
-    .kill-value.small-text { font-size: 15px; letter-spacing: -0.5px; }
-    .kill-item.core .kill-value { color: var(--accent); }
-
-    /* ========== 组合过滤工具样式 ========== */
-    .kill-checkbox { flex-shrink: 0; display: flex; align-items: center; cursor: pointer; }
-    .kill-checkbox-input { display: none; }
-    .kill-checkbox-mark {
-        width: 18px; height: 18px; border-radius: 5px;
-        border: 1.5px solid var(--line-strong); background: #fff;
-        position: relative; transition: all 0.15s;
-    }
-    .kill-checkbox-input:checked + .kill-checkbox-mark {
-        background: var(--primary); border-color: var(--primary);
-    }
-    .kill-checkbox-input:checked + .kill-checkbox-mark::after {
-        content: '✓'; position: absolute; inset: 0;
-        color: #fff; font-size: 12px; font-weight: 900;
-        display: flex; align-items: center; justify-content: center;
-    }
-
-    .combo-panel {
-        margin-top: 14px;
-        padding: 16px;
-        background: linear-gradient(135deg, #F8FAFF 0%, #EFF6FF 100%);
-        border: 1px solid rgba(29,78,216,0.18);
-        border-radius: 16px;
-    }
-    .combo-panel-header {
-        display: flex; justify-content: space-between; align-items: center;
-        margin-bottom: 12px;
-    }
-    .combo-panel-title { font-size: 13px; font-weight: 900; color: var(--primary-deep); letter-spacing: 0.3px; }
-    .combo-selected-count {
-        font-size: 11px; color: var(--primary); font-family: "SF Mono", monospace;
-        background: rgba(29,78,216,0.1); padding: 3px 9px; border-radius: 999px; font-weight: 700;
-    }
-    .combo-toolbar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .combo-btn {
-        flex: 1; min-width: 70px;
-        padding: 8px 10px;
-        background: #fff;
-        border: 1px solid rgba(29,78,216,0.25);
-        color: var(--primary);
-        border-radius: 9px;
-        font-size: 11px; font-weight: 800;
-        cursor: pointer; font-family: inherit;
-        transition: all 0.15s;
-        white-space: nowrap;
-    }
-    .combo-btn:hover { background: #DBEAFE; }
-    .combo-btn:active { transform: scale(0.96); }
-    .combo-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .combo-btn.primary:hover { background: var(--primary-mid); }
-
-    .combo-result {
-        background: #fff;
-        border-radius: 12px;
-        padding: 12px;
-        border: 1px dashed rgba(29,78,216,0.25);
-        min-height: 60px;
-    }
-    .combo-summary { font-size: 11px; color: var(--text-2); font-family: "SF Mono", monospace; margin-bottom: 10px; line-height: 1.8; }
-    .combo-summary b { color: var(--primary-deep); font-weight: 800; }
-    .combo-summary .hit-rate { color: var(--success); font-size: 13px; font-weight: 900; }
-    .result-balls { display: flex; flex-wrap: wrap; gap: 4px; }
-    .result-ball {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 26px; height: 26px; border-radius: 50%;
-        font-size: 11px; font-weight: 900;
-        font-family: "SF Mono", monospace;
-        color: #fff; text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
-        box-shadow: inset -1px -1px 3px rgba(0,0,0,0.4), inset 1px 1px 2px rgba(255,255,255,0.3);
-    }
-    .combo-copy-btn {
-        width: 100%; margin-top: 12px; padding: 10px;
-        background: var(--primary); color: #fff;
-        border: none; border-radius: 10px;
-        font-size: 12px; font-weight: 800;
-        font-family: inherit; cursor: pointer;
-        transition: background .15s, transform .12s;
-        box-shadow: 0 3px 10px -4px rgba(29,78,216,.6);
-    }
-    .combo-copy-btn:hover { background: var(--primary-mid); }
-    .combo-copy-btn:active { transform: scale(0.98); }
-
-    .combo-rec-header {
-        margin-top: 14px; margin-bottom: 8px;
-        font-size: 12px; font-weight: 900; color: var(--primary-deep);
-        display: flex; align-items: center; gap: 6px;
-    }
-    .combo-rec-list { display: flex; flex-direction: column; gap: 6px; }
-    .combo-rec-item {
-        display: flex; align-items: center; gap: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 11px;
-        cursor: pointer;
-        transition: all 0.15s;
-    }
-    .combo-rec-item:hover { border-color: var(--primary); background: #F0F5FF; transform: translateY(-1px); }
-    .combo-rec-item:active { transform: scale(0.99); }
-    .combo-rec-rank {
-        font-size: 11px; font-weight: 900; color: var(--primary);
-        background: rgba(29,78,216,0.1);
-        padding: 3px 8px; border-radius: 6px;
-        font-family: "SF Mono", monospace;
-        flex-shrink: 0;
-    }
-    .combo-rec-info { flex: 1; min-width: 0; }
-    .combo-rec-name {
-        font-size: 11px; font-weight: 700; color: var(--text);
-        margin-bottom: 3px;
-        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .combo-rec-meta {
-        font-size: 10px; color: var(--dim);
-        font-family: "SF Mono", monospace;
-    }
-    .combo-rec-meta b { color: var(--success); font-weight: 800; }
-    .combo-rec-apply {
-        font-size: 10px; color: #fff; font-weight: 800;
-        background: var(--primary); padding: 4px 10px; border-radius: 7px;
-        flex-shrink: 0;
-    }
-
-    .vip-blur { filter: blur(6px); pointer-events: none; user-select: none; }
-    .vip-overlay {
-        position: absolute; left: 16px; right: 16px; bottom: 16px;
-        display: none; flex-direction: column; align-items: center; justify-content: center;
-        background: rgba(255,255,255,0.92); border-radius: 14px;
-        padding: 24px 20px; text-align: center; border: 1px solid var(--line);
-        z-index: 10; backdrop-filter: blur(4px);
-    }
-    .vip-overlay.show { display: flex; }
-    .vip-title { color: var(--primary-deep); font-size: 15px; font-weight: 900; margin-bottom: 8px; }
-    .vip-desc { font-size: 12px; color: var(--dim); margin-bottom: 14px; line-height: 1.6; }
-    .btn-unlock {
-        background: var(--primary-deep); color: #fff; border: none;
-        padding: 9px 22px; border-radius: 9px; font-size: 13px; font-weight: 800;
-        cursor: pointer; font-family: inherit; box-shadow: 0 3px 10px -2px rgba(23,37,84,0.4);
-    }
-    .btn-unlock:disabled { opacity: 0.7; cursor: wait; }
-
-    .footer-disclaimer { font-size: 10px; color: var(--dim); text-align: center; padding: 4px 24px 20px; line-height: 1.7; background: var(--card); }
-    .footer-meta { display: flex; justify-content: center; gap: 12px; font-size: 10px; color: var(--dim); font-family: "SF Mono", monospace; margin-bottom: 6px; opacity: 0.7; }
-
-    .calc-modal { position: fixed; inset: 0; background: rgba(247, 247, 245, 0.96); z-index: 99999; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(10px); padding: 30px; }
-    .calc-modal.show { display: flex; }
-    .calc-inner { width: 100%; max-width: 380px; background: #fff; padding: 26px 24px 22px; border-radius: 20px; box-shadow: 0 24px 60px -20px rgba(23,37,84,0.25); border: 1px solid var(--line); max-height: 90vh; overflow-y: auto; }
-    .calc-radar-wrap { width: 130px; height: 130px; margin: 0 auto 16px; position: relative; }
-    .calc-radar-svg { width: 100%; height: 100%; display: block; }
-    .calc-radar-sweep { transform-origin: 60px 60px; animation: radarRotate 1.8s linear infinite; }
-    .calc-radar-ping { position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(29,78,216,0.35); animation: radarRipple 2.4s ease-out infinite; pointer-events: none; }
-    @keyframes radarRipple { 0% { transform: scale(0.85); opacity: 0.7; } 100% { transform: scale(1.2); opacity: 0; } }
-    .calc-title { color: var(--primary-deep); font-size: 14px; font-weight: 800; margin-bottom: 16px; text-align: center; letter-spacing: 0.5px; }
-    .calc-title span { color: var(--primary); font-family: "SF Mono", monospace; }
-    .progress-container { width: 100%; height: 4px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
-    .progress-bar { width: 0%; height: 100%; background: var(--primary); transition: width 0.25s ease; }
-    .calc-logs { width: 100%; height: 150px; background: #FAFAF8; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-y: auto; font-family: "SF Mono", monospace; font-size: 11px; color: var(--text-2); line-height: 1.9; }
-    .log-success { color: var(--success); font-weight: 700; }
-    .log-warn { color: var(--accent); }
-    .log-danger { color: var(--danger); }
-
-    .toast-container {
-        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        background: var(--primary-deep); color: #fff; padding: 13px 26px;
-        border-radius: 10px; z-index: 100000; display: none; align-items: center; justify-content: center;
-        box-shadow: 0 12px 36px rgba(23,37,84,0.3); font-size: 13px; font-weight: 700;
-        text-align: center; opacity: 0; transition: opacity 0.3s; min-width: 180px; font-family: inherit;
-    }
-    .toast-container.show { display: flex; opacity: 1; }
-    .toast-error { background: var(--danger); }
-    .toast-success { background: var(--success); }
-
-    .vip-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 99999; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(4px); padding: 30px; }
-    .vip-modal.show { display: flex; }
-    .vip-modal-content { background: #fff; border-radius: 18px; padding: 26px 22px; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.2); position: relative; }
-    .vip-modal-close { position: absolute; top: 12px; right: 14px; color: var(--dim); font-size: 20px; cursor: pointer; line-height: 1; padding: 4px; }
-    .vip-input { width: 100%; background: #F5F5F3; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 12px; font-size: 15px; text-align: center; margin-bottom: 14px; letter-spacing: 2px; outline: none; font-weight: 700; font-family: "SF Mono", monospace; transition: border-color 0.2s; }
-    .vip-input:focus { border-color: var(--primary); }
-</style>
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button, label.btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    input[type="file"] { display: none; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .kpi { font-size: 1.4rem; font-weight: 700; }
+    .pos { color: var(--good); }
+    .neg { color: var(--bad); }
+    .balls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .ball {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    .sim-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    input[type="number"] {
+      width: 90px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+    #status { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <h1>Macsha 16 碼回測與參考面板</h1>
+    <div class="sub">獨立顯示模型參考輸出、滾動回測對照與固定規則平注帳本（不含隨機假資料與動態凱利）。</div>
 
-    <div id="customToast" class="toast-container">
-        <div id="toastMsg"></div>
+    <div class="toolbar">
+      <button class="primary" id="btnReload">重新讀取 output/*.json</button>
+      <label class="btn">
+        載入本地 predictions.json
+        <input type="file" id="filePred" accept=".json" />
+      </label>
+      <label class="btn">
+        載入本地 metrics.json
+        <input type="file" id="fileMetrics" accept=".json" />
+      </label>
+    </div>
+    <div id="status">目前使用內建預設樣本；若已部署到 GitHub Pages，會自動嘗試讀取 ./macsha-ml/output/。</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>下一期模型參考（非保證）</h2>
+        <div>期號：<strong id="predPeriod">-</strong> ｜ 日干支：<strong id="predGanzhi">-</strong></div>
+        <div class="balls" id="predBalls"></div>
+        <div class="tags" id="predZodiacs"></div>
+        <div class="note">號碼由模型機率排序挑出 16 碼，可能跨越多個生肖，不等同原本「六肖」標籤。</div>
+      </div>
+
+      <div class="card">
+        <h2>回測成績單對照</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>組別</th>
+              <th>期數</th>
+              <th>命中率</th>
+              <th>平注盈虧</th>
+            </tr>
+          </thead>
+          <tbody id="metricsBody"></tbody>
+        </table>
+        <div class="note">總樣本：<span id="totalDraws">-</span> 期；47 倍賠率、每期 16 碼平注（本金 1,600）。</div>
+      </div>
     </div>
 
-    <div id="calcModal" class="calc-modal">
-        <div class="calc-inner">
-            <div class="calc-radar-wrap">
-                <svg class="calc-radar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="60" cy="60" r="55" fill="none" stroke="rgba(29,78,216,0.22)" stroke-width="1"/>
-                    <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(29,78,216,0.18)" stroke-width="1"/>
-                    <circle cx="60" cy="60" r="21" fill="none" stroke="rgba(29,78,216,0.15)" stroke-width="1"/>
-                    <line x1="60" y1="5" x2="60" y2="115" stroke="rgba(29,78,216,0.12)" stroke-width="1"/>
-                    <line x1="5" y1="60" x2="115" y2="60" stroke="rgba(29,78,216,0.12)" stroke-width="1"/>
-                    <line x1="21.1" y1="21.1" x2="98.9" y2="98.9" stroke="rgba(29,78,216,0.08)" stroke-width="1"/>
-                    <line x1="98.9" y1="21.1" x2="21.1" y2="98.9" stroke="rgba(29,78,216,0.08)" stroke-width="1"/>
-                    <g class="calc-radar-sweep">
-                        <path d="M60 60 L60 5 A55 55 0 0 1 98.9 21.1 Z" fill="url(#calcRadarGradient)"/>
-                    </g>
-                    <defs>
-                        <linearGradient id="calcRadarGradient" x1="60" y1="60" x2="99" y2="21" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="rgba(29,78,216,0.6)"/>
-                            <stop offset="100%" stop-color="rgba(29,78,216,0)"/>
-                        </linearGradient>
-                    </defs>
-                    <circle cx="60" cy="60" r="3.5" fill="#1D4ED8">
-                        <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="82" cy="42" r="2.4" fill="#059669">
-                        <animate attributeName="opacity" values="0;1;1;1;0" dur="2.5s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="38" cy="80" r="2.4" fill="#DC2626">
-                        <animate attributeName="opacity" values="0;1;1;1;0" dur="2.5s" begin="0.6s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="78" cy="84" r="2.4" fill="#B45309">
-                        <animate attributeName="opacity" values="0;1;1;1;0" dur="2.5s" begin="1.2s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="42" cy="38" r="2.4" fill="#38BDF8">
-                        <animate attributeName="opacity" values="0;1;1;1;0" dur="2.5s" begin="1.8s" repeatCount="indefinite"/>
-                    </circle>
-                </svg>
-                <div class="calc-radar-ping"></div>
-            </div>
-            <div class="calc-title">Executing <span id="calcStrategyName">Matrix Core</span></div>
-            <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
-            <div class="calc-logs" id="calcLogs"></div>
-        </div>
+    <div class="card">
+      <h2>固定規則 16 碼平注帳本模擬</h2>
+      <div class="sim-row">
+        <label>模擬期數：<input type="number" id="simPeriods" value="20" min="1" max="500" /></label>
+        <label>每碼注額：<input type="number" id="unitStake" value="100" min="1" step="10" /></label>
+        <button id="btnRunSim">按回測命中率跑帳本</button>
+        <button id="btnResetSim">清空紀錄</button>
+      </div>
+      <div class="grid" style="margin-bottom: 10px;">
+        <div>累計投入：<strong id="sumStake">0</strong></div>
+        <div>累計派彩：<strong id="sumPayout">0</strong></div>
+        <div>累計淨盈虧：<strong id="sumPnl">0</strong></div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>期次</th>
+            <th>結果</th>
+            <th>投入</th>
+            <th>派彩</th>
+            <th>單期淨值</th>
+            <th>累計淨值</th>
+          </tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
     </div>
-
-    <div class="terminal-container">
-        <div class="topbar">
-            <div class="brand">
-                <span class="main-name">鹰眼通</span>
-                <span class="sub-name">组合过滤 v2.8</span>
-            </div>
-            <div class="status-indicator">LIVE</div>
-        </div>
-
-        <div class="draw-section">
-            <div class="draw-info">
-                <div class="draw-period" id="latestPeriod">加载中...</div>
-                <div class="draw-date" id="latestDate">--</div>
-            </div>
-            <div class="draw-balls" id="latestBallsContainer"></div>
-        </div>
-
-        <div class="config-row">
-            <div class="config-pill">
-                <span class="lock-tag" id="lockStrategy" onclick="openVIP()">🔒</span>
-                <select class="config-select" id="selStrategy">
-                    <option value="auto">🤖 AI 智能寻优</option>
-                    <option value="miss">极寒单轨</option>
-                    <option value="combo">双轨共振</option>
-                    <option value="intersect">三轨交集</option>
-                </select>
-            </div>
-            <div class="config-pill">
-                <span class="lock-tag" id="lockPeriod" onclick="openVIP()">🔒</span>
-                <select class="config-select" id="selPeriod">
-                    <option value="30">30 期</option>
-                    <option value="50" selected>50 期</option>
-                    <option value="100">100 期</option>
-                    <option value="200">200 期</option>
-                    <option value="300">300 期</option>
-                </select>
-            </div>
-            <div class="config-pill">
-                <span class="lock-tag" id="lockCount" onclick="openVIP()">🔒</span>
-                <select class="config-select" id="selCount">
-                    <option value="1">杀 1</option>
-                    <option value="2">杀 2</option>
-                    <option value="3">杀 3</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- ===== 预测卡数量自定义 ===== -->
-        <div class="cardcount-row">
-            <span class="cc-label">🃏 预测卡数量</span>
-            <div class="cc-pills" id="ccPills">
-                <button class="cc-pill" data-n="1">1</button>
-                <button class="cc-pill" data-n="2">2</button>
-                <button class="cc-pill active" data-n="3">3</button>
-                <button class="cc-pill" data-n="5">5</button>
-                <button class="cc-pill" data-n="8">8</button>
-            </div>
-        </div>
-
-        <div class="action-row">
-            <button class="btn-execute" id="btnScan" onclick="startScan()">
-                执行智能剥离 <span class="arrow">→</span>
-            </button>
-            <button class="btn-copy" onclick="generateShareReport()">
-                <span class="icon">📋</span> 复制结果
-            </button>
-        </div>
-
-        <!-- ===== 主预测卡（排名第 1） ===== -->
-        <div class="conclusion-card" id="conclusionCard">
-            <div class="conc-radar">
-                <div class="conc-radar-sweep"></div>
-                <div class="conc-radar-blip b1"></div>
-                <div class="conc-radar-blip b2"></div>
-                <div class="conc-radar-dot"></div>
-            </div>
-
-            <div class="conc-content">
-                <div class="conc-label">
-                    <span class="dot"></span>
-                    下期高危剥离
-                </div>
-                <div class="conc-value" id="concValue">--</div>
-                <div class="conc-meta">
-                    <span>回测胜率 <b id="concRate">--</b></span>
-                    <span>命中 <b id="concHits">--</b></span>
-                </div>
-                <div class="conc-extra" id="concExtra">
-                    <span>最大连对 <b id="concMaxWin">--</b></span>
-                    <span>最大连黑 <b id="concMaxLoss">--</b></span>
-                    <span>当前连对 <b id="concCurWin">--</b></span>
-                </div>
-                <div class="conc-tags" id="concTags"></div>
-                <button class="conc-detail-btn" id="concDetailBtn" onclick="toggleMainDetail()">
-                    <span>📈 历史回测明细</span><span class="toggle-arrow" id="concDetailArrow">▾</span>
-                </button>
-                <div class="conc-detail" id="concDetail"></div>
-            </div>
-            <div class="conc-footer">
-                <span class="conc-watermark">📢 本数据由鹰眼通智能剥离器演算分析统计</span>
-                <span id="concPeriod">第 -- 期</span>
-            </div>
-        </div>
-
-        <!-- ===== 次级预测卡容器 ===== -->
-        <div id="subCardsContainer"></div>
-
-        <div class="detail-section">
-            <button class="detail-toggle" id="detailToggle" onclick="toggleDetail()">
-                <span>全部 12 项明细 · 支持勾选组合过滤</span>
-                <span class="toggle-arrow">▾</span>
-            </button>
-            <div class="detail-list" id="detailList">
-                <div class="kill-list" id="killList"></div>
-
-                <!-- ===== 组合过滤工具 ===== -->
-                <div class="combo-panel" id="comboPanel">
-                    <div class="combo-panel-header">
-                        <span class="combo-panel-title">🎯 组合过滤 · 交叉出纯号码</span>
-                        <span class="combo-selected-count" id="comboSelectedCount">已选 0 项</span>
-                    </div>
-                    <div class="combo-toolbar">
-                        <button class="combo-btn" onclick="recommendTop(5)">推荐 Top5</button>
-                        <button class="combo-btn" onclick="recommendTop(10)">推荐 Top10</button>
-                        <button class="combo-btn" onclick="clearCombo()">清空</button>
-                        <button class="combo-btn primary" onclick="executeComboFilter()">交叉过滤</button>
-                    </div>
-                    <div class="combo-result" id="comboResult">
-                        <div style="color:var(--dim);font-size:12px;text-align:center;padding:14px 0;">
-                            请在上方勾选杀项，或点击「推荐 Top5 / Top10」自动筛选
-                        </div>
-                    </div>
-                    <div class="combo-rec-header">💡 智能推荐组合 · 胜率排名前 8</div>
-                    <div class="combo-rec-list" id="comboRecommendList">
-                        <div style="color:var(--dim);font-size:12px;text-align:center;padding:8px;">计算中...</div>
-                    </div>
-                </div>
-                <!-- ===== /组合过滤工具 ===== -->
-
-            </div>
-            <div class="vip-overlay" id="vipOverlay">
-                <div class="vip-title">🔒 双数期专属加密</div>
-                <div class="vip-desc">系统检测到本期为双数期。<br>核心高危剥离数据已加密，仅限 VIP 查看。</div>
-                <button class="btn-unlock" onclick="openVIP()">升级查看</button>
-            </div>
-        </div>
-
-        <div class="footer-disclaimer">
-            <div class="footer-meta">
-                <span>Matrix v2.8.0</span>
-                <span>·</span>
-                <span>Rolling Window</span>
-            </div>
-            ⚠️ 免责声明：以上资料預測仅供參考及研究用途，不构成任何实质性建议。
-        </div>
-    </div>
-
-    <div id="vipModal" class="vip-modal">
-        <div class="vip-modal-content">
-            <div class="vip-modal-close" onclick="document.getElementById('vipModal').classList.remove('show')">×</div>
-            <div style="color: var(--danger); font-size: 17px; font-weight: 900; margin-bottom: 10px;">🔒 升级 VIP 权限</div>
-            <div style="font-size: 12px; color: var(--dim); margin-bottom: 18px; line-height: 1.7;">
-                单期数全部功能免费使用。<br>
-                双期数（偶数期）核心预测数据为 VIP 专享，<br>
-                输入卡密即可解锁。
-            </div>
-            <input type="text" id="vipCardInput" class="vip-input" placeholder="请输入卡密" autocomplete="off">
-            <button class="btn-unlock" style="width: 100%; padding: 12px; font-size: 14px;" id="vipVerifyBtn" onclick="verifyCard()">立即验证并解锁</button>
-        </div>
-    </div>
-
-    <script>
-        // ============================================================
-        //  VIP 网络验证配置（已完美对齐你的 Worker 后端代码）
-        // ============================================================
-        const VIP_CONFIG = {
-            // 你的 Worker 实际处理验证的路径
-            apiUrl: 'https://winter-night-ffc5.vivibeauty01.workers.dev/verify',
-            method: 'GET',
-            
-            // 直接解析后端返回的 { ok: true/false, msg: "..." }
-            parseResponse: (data) => {
-                if (data && data.ok === true) {
-                    return { ok: true, token: 'vip-ok' };
-                }
-                return { ok: false, msg: (data && data.msg) ? data.msg : '卡密无效' };
-            },
-            tokenKey: 'quantum_vip_token',
-            deviceKey: 'quantum_device_id'
-        };
-
-        function getDeviceId() {
-            let id = localStorage.getItem(VIP_CONFIG.deviceKey);
-            if (!id) {
-                id = (crypto.randomUUID
-                    ? crypto.randomUUID()
-                    : 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2));
-                localStorage.setItem(VIP_CONFIG.deviceKey, id);
-            }
-            return id;
-        }
-
-        function showToast(msg, type = 'error') {
-            const toast = document.getElementById('customToast');
-            const msgEl = document.getElementById('toastMsg');
-            msgEl.innerText = msg;
-            toast.className = 'toast-container show ' + (type === 'success' ? 'toast-success' : 'toast-error');
-            setTimeout(() => { toast.classList.remove('show'); }, 3500);
-        }
-
-        const DATA_URL = 'https://neyetone.github.io/macsha/history.json';
-        
-        const zodiacToNumbers={"鼠":[7,19,31,43],"牛":[6,18,30,42],"虎":[5,17,29,41],"兔":[4,16,28,40],"龙":[3,15,27,39],"蛇":[2,14,26,38],"马":[1,13,25,37,49],"羊":[12,24,36,48],"猴":[11,23,35,47],"鸡":[10,22,34,46],"狗":[9,21,33,45],"猪":[8,20,32,44]};
-        const zodiacKeys=["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
-        const redWave=[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
-        const blueWave=[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
-
-        const sumMap = {"01合": [1,10],"02合": [2,11,20],"03合": [3,12,21,30],"04合": [4,13,22,31,40],"05合": [5,14,23,32,41],"06合": [6,15,24,33,42],"07合": [7,16,25,34,43],"08合": [8,17,26,35,44],"09合": [9,18,27,36,45],"10合": [19,28,37,46],"11合": [29,38,47],"12合": [39,48],"13合": [49]};
-        const doorMap = {"1门": [1,2,3,4,5,6,7,8,9],"2门": [10,11,12,13,14,15,16,17,18],"3门": [19,20,21,22,23,24,25,26,27],"4门": [28,29,30,31,32,33,34,35,36,37],"5门": [38,39,40,41,42,43,44,45,46,47,48,49]};
-        const segMap = {"1段": [1,2,3,4,5,6,7],"2段": [8,9,10,11,12,13,14],"3段": [15,16,17,18,19,20,21],"4段": [22,23,24,25,26,27,28],"5段": [29,30,31,32,33,34,35],"6段": [36,37,38,39,40,41,42],"7段": [43,44,45,46,47,48,49]};
-        const wuXingMap = {"金": [4,5,12,13,26,27,34,35,42,43],"木": [8,9,16,17,24,25,38,39,46,47],"水": [1,14,15,22,23,30,31,44,45],"火": [2,3,10,11,18,19,32,33,40,41,48,49],"土": [6,7,20,21,28,29,36,37]};
-
-        function getSumGroupReal(n) { for(let k in sumMap){ if(sumMap[k].includes(n)) return k; } return ""; }
-        function getDoorGroup(n) { for(let k in doorMap){ if(doorMap[k].includes(n)) return k; } return ""; }
-        function getSegGroup(n) { for(let k in segMap){ if(segMap[k].includes(n)) return k; } return ""; }
-        function getWuXing(n) { for(let k in wuXingMap){ if(wuXingMap[k].includes(n)) return k; } return ""; }
-        function getTailSum(n) { let sum = Math.floor(n/10) + (n%10); return (sum % 10) + "合尾"; }
-        function getHeadParity(n) { let head = Math.floor(n/10); let parity = (n%2 !== 0) ? "单" : "双"; return head + "头" + parity; }
-
-        let SEQ = [];
-
-        (function initVIPFromStorage() {
-            const storedToken = localStorage.getItem(VIP_CONFIG.tokenKey);
-            if (!storedToken) {
-                localStorage.removeItem('quantum_vip_auth');
-            }
-        })();
-        let isVIP = !!(localStorage.getItem(VIP_CONFIG.tokenKey));
-
-        let currentReportData = null;
-
-        let currentNeedVIP = false;
-        let currentIsEvenPeriod = false;
-        let vipPromptShown = false;
-
-        const COOLDOWN_ZODIAC = 5;
-        const COOLDOWN_NUM = 8;
-
-        let currentRenderList = [];
-        let currentTestLen = 1;
-        let comboSelected = new Set();
-        let isComboLocked = false;
-
-        const sortDesc = (obj) => Object.keys(obj).sort((a,b) => obj[b] - obj[a]);
-
-        function xmur3(str) {
-            for(var i = 0, h = 1779033703 ^ str.length; i < str.length; i++) {
-                h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
-                h = h << 13 | h >>> 19;
-            }
-            return function() {
-                h = Math.imul(h ^ h >>> 16, 2246822507);
-                h = Math.imul(h ^ h >>> 13, 3266489909);
-                return (h ^= h >>> 16) >>> 0;
-            }
-        }
-        function mulberry32(a) {
-            return function() {
-                var t = a += 0x6D2B79F5;
-                t = Math.imul(t ^ t >>> 15, t | 1);
-                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-                return ((t ^ t >>> 14) >>> 0) / 4294967296;
-            }
-        }
-        function getWaveClass(n) {
-            if (redWave.includes(n)) return "wave-red";
-            if (blueWave.includes(n)) return "wave-blue";
-            return "wave-green";
-        }
-
-        function initVIPUI() {
-            updateAccessUI(false);
-        }
-
-        function updateAccessUI(isEvenPeriod) {
-            currentIsEvenPeriod = !!isEvenPeriod;
-            currentNeedVIP = currentIsEvenPeriod && !isVIP;
-            const display = currentNeedVIP ? 'inline-block' : 'none';
-            ['lockStrategy', 'lockPeriod', 'lockCount'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = display;
-            });
-        }
-
-        document.getElementById('selStrategy').addEventListener('change', function() {
-            renderDashboard();
-        });
-        document.getElementById('selPeriod').addEventListener('change', function() {
-            renderDashboard();
-        });
-        document.getElementById('selCount').addEventListener('change', function() {
-            renderDashboard();
-        });
-
-        function openVIP() { document.getElementById('vipModal').classList.add('show'); }
-
-        // ===== 完全匹配后端 Worker 的验证请求 =====
-        async function verifyCard() {
-            const input = document.getElementById('vipCardInput');
-            const btn = document.getElementById('vipVerifyBtn');
-            const val = (input.value || '').trim();
-
-            if (!val) { showToast('请输入卡密', 'error'); return; }
-
-            const oldText = btn.textContent;
-            btn.disabled = true;
-            btn.textContent = '验证中...';
-
-            try {
-                // 后端要求 GET 请求，参数名为 key
-                const requestUrl = VIP_CONFIG.apiUrl + '?key=' + encodeURIComponent(val);
-
-                const res = await fetch(requestUrl, {
-                    method: VIP_CONFIG.method
-                });
-
-                const data = await res.json(); // 后端返回 JSON 格式
-                const result = VIP_CONFIG.parseResponse(data);
-
-                if (res.ok && result.ok) {
-                    isVIP = true;
-                    localStorage.setItem(VIP_CONFIG.tokenKey, result.token || 'vip-ok');
-                    document.getElementById('vipModal').classList.remove('show');
-                    input.value = '';
-                    initVIPUI();
-                    renderDashboard();
-                    showToast('✅ 卡密验证成功，双期数数据已解锁！', 'success');
-                } else {
-                    showToast('❌ ' + (result.msg || '卡密无效'), 'error');
-                    input.value = '';
-                }
-            } catch (err) {
-                console.error('VIP 验证请求失败:', err);
-                showToast('❌ 网络异常，请稍后重试', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = oldText;
-            }
-        }
-
-        function getZodiac(n){for(const k in zodiacToNumbers){if(zodiacToNumbers[k].includes(n))return k}return""}
-        function getWave(n){ if(redWave.includes(n)) return "红波"; if(blueWave.includes(n)) return "蓝波"; return "绿波"; }
-        function getHalfWave(n){ let w=getWave(n); let isOdd=n%2!==0; return w[0]+(isOdd?"单":"双"); }
-        function getHead(n){ return Math.floor(n/10)+"头"; }
-
-        function calcScores(pastSeq, strategy, targetCount, recentHistory, isBacktest) {
-            let miss = {}; for(let i=1; i<=49; i++) miss[i] = 100;
-            let freq = {}; for(let i=1; i<=49; i++) freq[i] = 0;
-
-            for(let i=pastSeq.length-1; i>=0; i--) {
-                let num = pastSeq[i];
-                let diff = pastSeq.length - 1 - i;
-                if(miss[num] === 100) miss[num] = diff;
-                if(diff < 50) freq[num]++;
-            }
-
-            let maxMiss = 0, minMiss = 100, maxFreq = 0, minFreq = 100;
-            for(let i=1; i<=49; i++) {
-                if(miss[i] > maxMiss) maxMiss = miss[i];
-                if(miss[i] < minMiss) minMiss = miss[i];
-                if(freq[i] > maxFreq) maxFreq = freq[i];
-                if(freq[i] < minFreq) minFreq = freq[i];
-            }
-            const missRange = (maxMiss - minMiss) || 1;
-            const freqRange = (maxFreq - minFreq) || 1;
-
-            let normMiss = {}, normFreq = {};
-            for(let i=1; i<=49; i++) {
-                normMiss[i] = ((miss[i] - minMiss) / missRange) * 100;
-                normFreq[i] = ((maxFreq - freq[i]) / freqRange) * 100;
-            }
-
-            let finalScores = {};
-            let selectedKills = [];
-            const jitter = isBacktest ? 0 : (Math.random() * 0.01);
-
-            if (strategy === 'miss') {
-                for(let i=1; i<=49; i++) finalScores[i] = normMiss[i] + jitter;
-                let sorted = Object.keys(finalScores).map(Number).sort((a,b) => finalScores[b] - finalScores[a]);
-                selectedKills = pickKillWithCooldown(sorted, targetCount, recentHistory);
-            } else if (strategy === 'combo') {
-                for(let i=1; i<=49; i++) finalScores[i] = (normMiss[i] * 0.6) + (normFreq[i] * 0.4) + jitter;
-                let sorted = Object.keys(finalScores).map(Number).sort((a,b) => finalScores[b] - finalScores[a]);
-                selectedKills = pickKillWithCooldown(sorted, targetCount, recentHistory);
-            } else if (strategy === 'intersect') {
-                for(let i=1; i<=49; i++) {
-                    let trend = (normMiss[i] * 0.7) - (normFreq[i] * 0.3);
-                    finalScores[i] = (normMiss[i] * 0.5) + (normFreq[i] * 0.3) + (trend * 0.2) + jitter;
-                }
-
-                let s_miss = {}, s_freq = {}, s_trend = {};
-                for(let i=1; i<=49; i++) {
-                    s_miss[i] = normMiss[i];
-                    s_freq[i] = normFreq[i];
-                    s_trend[i] = finalScores[i];
-                }
-
-                let poolSize = targetCount * 4;
-                let p_miss = sortDesc(s_miss).slice(0, poolSize);
-                let p_freq = sortDesc(s_freq).slice(0, poolSize);
-                let p_trend = sortDesc(s_trend).slice(0, poolSize);
-
-                for(let i=0; i<poolSize; i++) {
-                    if(selectedKills.length >= targetCount) break;
-                    let num = parseInt(p_miss[i]);
-                    if(p_freq.includes(String(num)) && p_trend.includes(String(num)) && !recentHistory.includes(num)) {
-                        selectedKills.push(num);
-                    }
-                }
-                if(selectedKills.length < targetCount) {
-                    for(let i=0; i<poolSize; i++) {
-                        if(selectedKills.length >= targetCount) break;
-                        let num = parseInt(p_miss[i]);
-                        if(selectedKills.includes(num) || recentHistory.includes(num)) continue;
-                        let matchCount = 0;
-                        if(p_freq.includes(String(num))) matchCount++;
-                        if(p_trend.includes(String(num))) matchCount++;
-                        if(matchCount >= 1) selectedKills.push(num);
-                    }
-                }
-                let sortedTrend = sortDesc(s_trend);
-                for(let i=0; i<sortedTrend.length; i++) {
-                    if(selectedKills.length >= targetCount) break;
-                    let num = parseInt(sortedTrend[i]);
-                    if(!selectedKills.includes(num) && !recentHistory.includes(num)) selectedKills.push(num);
-                }
-            }
-
-            let zScores = {}; zodiacKeys.forEach(z => zScores[z] = 0);
-            let tScores = {}; for(let t=0; t<10; t++) tScores[t] = 0;
-            let headScores = {}; for(let h=0; h<5; h++) headScores[h] = 0;
-            let halfScores = {"红单":0,"红双":0,"蓝单":0,"蓝双":0,"绿单":0,"绿双":0};
-
-            let sumScores = {}; for(let k in sumMap) sumScores[k] = 0;
-            let doorScores = {}; for(let k in doorMap) doorScores[k] = 0;
-            let segScores = {}; for(let k in segMap) segScores[k] = 0;
-            let wuXingScores = {}; for(let k in wuXingMap) wuXingScores[k] = 0;
-            let tailSumScores = {}; for(let t=0; t<10; t++) tailSumScores[t+"合尾"] = 0;
-            let headParityScores = {};
-            for(let h=0; h<5; h++) { headParityScores[h+"头单"] = 0; headParityScores[h+"头双"] = 0; }
-
-            for(let i=1; i<=49; i++) {
-                let score = finalScores[i] || 0;
-                zScores[getZodiac(i)] += score;
-                tScores[i%10] += score;
-                headScores[Math.floor(i/10)] += score;
-                halfScores[getHalfWave(i)] += score;
-
-                sumScores[getSumGroupReal(i)] += score;
-                doorScores[getDoorGroup(i)] += score;
-                segScores[getSegGroup(i)] += score;
-                wuXingScores[getWuXing(i)] += score;
-                tailSumScores[getTailSum(i)] += score;
-                headParityScores[getHeadParity(i)] += score;
-            }
-
-            return {
-                sortedZ: sortDesc(zScores),
-                sortedT: sortDesc(tScores).map(Number),
-                sortedHead: sortDesc(headScores).map(Number),
-                sortedHalf: sortDesc(halfScores),
-                sortedSum: sortDesc(sumScores),
-                sortedDoor: sortDesc(doorScores),
-                sortedSeg: sortDesc(segScores),
-                sortedWuXing: sortDesc(wuXingScores),
-                sortedTailSum: sortDesc(tailSumScores),
-                sortedHeadParity: sortDesc(headParityScores),
-                killNums: selectedKills.sort((a,b)=>a-b)
-            };
-        }
-
-        function pickKillWithCooldown(sortedPool, count, recentHistory) {
-            let selected = [];
-            let pool = sortedPool.slice();
-            for (let i = 0; i < pool.length; i++) {
-                if (selected.length >= count) break;
-                if (!recentHistory.includes(pool[i])) selected.push(pool[i]);
-            }
-            if (selected.length < count) {
-                for (let i = 0; i < pool.length; i++) {
-                    if (selected.length >= count) break;
-                    if (!selected.includes(pool[i])) selected.push(pool[i]);
-                }
-            }
-            return selected;
-        }
-
-        function copyToClipboard(text, okMsg) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast(okMsg || '✅ 已复制到剪贴板', 'success');
-                }).catch(() => {
-                    fallbackCopy(text, okMsg);
-                });
-            } else {
-                fallbackCopy(text, okMsg);
-            }
-        }
-
-        function fallbackCopy(text, okMsg) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.position = "fixed";
-            textArea.style.left = "-9999px";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(okMsg || '✅ 已复制到剪贴板', 'success');
-            } catch (err) {
-                showToast('❌ 复制失败，请手动截图', 'error');
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function buildStrip(seq, maxLen = 40) {
-            if (!seq || !seq.length) {
-                return '<div style="color:var(--dim);font-size:11px;text-align:center;padding:6px;">暂无回测数据</div>';
-            }
-            const arr = seq.slice(-maxLen);
-            const hits = arr.filter(x => x).length;
-            return `<div class="backtest-strip">${arr.map(x => `<i class="${x ? 'hit' : 'miss'}"></i>`).join('')}</div>
-                <div class="backtest-note">最近 ${arr.length} 期：命中 <b>${hits}</b> · 未中 <b>${arr.length - hits}</b>（左旧 → 右新）</div>`;
-        }
-
-        function getCardCount() {
-            const active = document.querySelector('.cc-pill.active');
-            return active ? parseInt(active.dataset.n) : 1;
-        }
-
-        function toggleMainDetail() {
-            const el = document.getElementById('concDetail');
-            const arrow = document.getElementById('concDetailArrow');
-            if (!el) return;
-            el.classList.toggle('open');
-            if (arrow) arrow.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
-        }
-
-        function toggleSubDetail(id) {
-            const el = document.getElementById(id);
-            const arrow = document.getElementById(id + 'Arrow');
-            if (!el) return;
-            el.classList.toggle('open');
-            if (arrow) arrow.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
-        }
-
-        function renderConclusionCards() {
-            const d = currentReportData;
-            if (!d) return;
-
-            const primary = d.primary;
-            const testLen = d.testLen;
-            const locked = d.locked;
-            const sName = d.sName || '';
-            const nextPeriodNum = d.period;
-
-            const getRate = (hits) => ((hits / testLen) * 100).toFixed(1);
-
-            const concPeriod = document.getElementById('concPeriod');
-            const concValue = document.getElementById('concValue');
-            const concRate = document.getElementById('concRate');
-            const concHits = document.getElementById('concHits');
-            const concTags = document.getElementById('concTags');
-            const concLabelText = document.querySelector('.conc-label');
-            const concDetailBtn = document.getElementById('concDetailBtn');
-            const concDetail = document.getElementById('concDetail');
-            const concMaxWin = document.getElementById('concMaxWin');
-            const concMaxLoss = document.getElementById('concMaxLoss');
-            const concCurWin = document.getElementById('concCurWin');
-
-            concPeriod.innerText = `第 ${nextPeriodNum} 期`;
-
-            if (d.isAuto) {
-                concLabelText.innerHTML = `<span class="dot"></span> AI锁定最高：${primary.title.replace(/剥离$/,'')} (${sName} ${d.paramLen}期)`;
-            } else {
-                concLabelText.innerHTML = `<span class="dot"></span> 最高胜率项：${primary.title.replace(/剥离$/,'')}`;
-            }
-
-            if (locked) {
-                concValue.innerHTML = '<span style="opacity:.55; letter-spacing:6px;">🔒 🔒 🔒</span>';
-                concValue.classList.add('locked');
-                concRate.innerText = '--';
-                concHits.innerText = '--';
-                concMaxWin.innerText = '--';
-                concMaxLoss.innerText = '--';
-                concCurWin.innerText = '--';
-                concTags.innerHTML = '<span class="conc-tag">本期为双数期 · VIP 专享</span>';
-                concDetailBtn.style.display = 'none';
-                concDetail.classList.remove('open');
-                concDetail.innerHTML = '';
-                document.getElementById('subCardsContainer').innerHTML = '';
-                return;
-            }
-
-            concValue.classList.remove('locked');
-            concValue.innerText = primary.val.join(' · ');
-            concRate.innerText = getRate(primary.stats.hits) + '%';
-            concHits.innerText = `${primary.stats.hits}/${testLen}`;
-            concMaxWin.innerText = primary.stats.maxWin;
-            concMaxLoss.innerText = primary.stats.maxLoss;
-            concCurWin.innerText = primary.stats.curWin;
-
-            const others = d.list.filter(x => x !== primary).slice(0, 3);
-            concTags.innerHTML = others.map(x =>
-                `<span class="conc-tag">${x.title.replace(/剥离$/,'')} <b>${x.val.join(',')}</b></span>`
-            ).join('');
-
-            concDetailBtn.style.display = 'flex';
-            concDetail.innerHTML = buildStrip(primary.stats.seq || [], 50);
-            if (concDetail.classList.contains('open')) {
-                document.getElementById('concDetailArrow').style.transform = 'rotate(180deg)';
-            }
-
-            const cardCount = getCardCount();
-            const subWrap = document.getElementById('subCardsContainer');
-            const subs = d.list.slice(1, cardCount);
-
-            if (subs.length === 0) {
-                subWrap.innerHTML = '';
-                return;
-            }
-
-            subWrap.innerHTML = subs.map((item, i) => {
-                const hits = item.stats.hits;
-                const rate = getRate(hits);
-                const rateColor = rate >= 90 ? 'var(--success)' : (rate >= 80 ? 'var(--accent)' : 'var(--danger)');
-
-                let countLabel = `杀${d.count}`;
-                if (item.isF5) countLabel = '杀5码';
-                if (item.isF10) countLabel = '杀10码';
-
-                const uid = 'subDetail' + i;
-
-                return `
-                <div class="sub-card">
-                    <div class="sub-head">
-                        <span class="sub-rank">#${i + 2}</span>
-                        <span class="sub-title">${item.title}</span>
-                        <span class="sub-count">${countLabel}</span>
-                    </div>
-                    <div class="sub-value">${item.val.join(' · ')}</div>
-                    <div class="sub-stats">
-                        <div><span>胜率</span><b style="color:${rateColor}">${rate}%</b></div>
-                        <div><span>命中</span><b>${hits}/${testLen}</b></div>
-                        <div><span>最大连对</span><b>${item.stats.maxWin}</b></div>
-                        <div><span>最大连黑</span><b style="color:var(--danger)">${item.stats.maxLoss}</b></div>
-                        <div><span>当前连对</span><b style="color:var(--success)">${item.stats.curWin}</b></div>
-                    </div>
-                    <button class="detail-mini-btn" onclick="toggleSubDetail('${uid}')">
-                        <span>📈 历史回测明细</span>
-                        <span class="toggle-arrow" id="${uid}Arrow">▾</span>
-                    </button>
-                    <div class="sub-detail" id="${uid}">
-                        ${buildStrip(item.stats.seq || [], 40)}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function getNumbersForItem(title, val) {
-            const nums = new Set();
-            if (!val || !val.length) return [];
-
-            if (title.includes('生肖')) {
-                val.forEach(z => (zodiacToNumbers[z] || []).forEach(n => nums.add(n)));
-            } else if (title.includes('头数单双')) {
-                val.forEach(hp => {
-                    const m = String(hp).match(/^(\d)头(单|双)$/);
-                    if (!m) return;
-                    const head = parseInt(m[1]);
-                    for (let n = head*10; n <= head*10+9 && n <= 49; n++) {
-                        if (n < 1) continue;
-                        const isOdd = n % 2 !== 0;
-                        if ((m[2] === '单' && isOdd) || (m[2] === '双' && !isOdd)) nums.add(n);
-                    }
-                });
-            } else if (title.includes('头数')) {
-                val.forEach(h => {
-                    const head = parseInt(h);
-                    if (isNaN(head)) return;
-                    for (let n = head*10; n <= head*10+9 && n <= 49; n++) {
-                        if (n > 0) nums.add(n);
-                    }
-                });
-            } else if (title.includes('尾数')) {
-                val.forEach(t => {
-                    const tail = parseInt(t);
-                    if (isNaN(tail)) return;
-                    for (let n = tail; n <= 49; n += 10) {
-                        if (n > 0) nums.add(n);
-                    }
-                });
-            } else if (title.includes('半波')) {
-                for (let n = 1; n <= 49; n++) {
-                    if (val.includes(getHalfWave(n))) nums.add(n);
-                }
-            } else if (title.includes('合数')) {
-                val.forEach(s => (sumMap[s] || []).forEach(n => nums.add(n)));
-            } else if (title.includes('门数')) {
-                val.forEach(d => (doorMap[d] || []).forEach(n => nums.add(n)));
-            } else if (title.includes('段位')) {
-                val.forEach(s => (segMap[s] || []).forEach(n => nums.add(n)));
-            } else if (title.includes('合尾')) {
-                for (let n = 1; n <= 49; n++) {
-                    if (val.includes(getTailSum(n))) nums.add(n);
-                }
-            } else if (title.includes('五行')) {
-                val.forEach(wx => (wuXingMap[wx] || []).forEach(n => nums.add(n)));
-            } else if (title.includes('号码') || title.includes('覆盖')) {
-                val.forEach(v => {
-                    const n = typeof v === 'number' ? v : parseInt(v);
-                    if (n >= 1 && n <= 49) nums.add(n);
-                });
-            }
-            return [...nums].sort((a,b) => a-b);
-        }
-
-        function onComboCheckChange() {
-            const cbs = document.querySelectorAll('.kill-checkbox-input');
-            comboSelected.clear();
-            cbs.forEach(cb => {
-                if (cb.checked) comboSelected.add(parseInt(cb.dataset.idx));
-                const item = cb.closest('.kill-item');
-                if (item) item.classList.toggle('selected', cb.checked);
-            });
-            updateComboResult();
-        }
-
-        function computeComboState() {
-            if (comboSelected.size === 0) return null;
-
-            const union = new Set();
-            let rateProduct = 1;
-            const names = [];
-
-            comboSelected.forEach(i => {
-                const item = currentRenderList[i];
-                if (!item) return;
-                (item.numSet || []).forEach(n => union.add(n));
-                const rate = currentTestLen > 0 ? (item.stats.hits / currentTestLen) : 0;
-                rateProduct *= rate;
-                names.push(item.title.replace(/剥离$/,''));
-            });
-
-            const remaining = [];
-            for (let n = 1; n <= 49; n++) if (!union.has(n)) remaining.push(n);
-
-            return {
-                names,
-                remaining,
-                union,
-                ratePct: (rateProduct * 100).toFixed(1)
-            };
-        }
-
-        function updateComboResult(silent) {
-            const countEl = document.getElementById('comboSelectedCount');
-            const resultEl = document.getElementById('comboResult');
-            if (!countEl || !resultEl) return;
-
-            countEl.textContent = `已选 ${comboSelected.size} 项`;
-
-            const state = computeComboState();
-            if (!state) {
-                resultEl.innerHTML = '<div style="color:var(--dim);font-size:12px;text-align:center;padding:14px 0;">请在上方勾选杀项，或点击「推荐 Top5 / Top10」自动筛选</div>';
-                return;
-            }
-
-            const ballsHtml = state.remaining.map(n => {
-                const cls = getWaveClass(n);
-                const s = n < 10 ? '0'+n : n;
-                return `<span class="result-ball ${cls}">${s}</span>`;
-            }).join('');
-
-            resultEl.innerHTML = `
-                <div class="combo-summary">
-                    <div>已杀组合：<b>${state.names.join(' + ')}</b></div>
-                    <div>估算组合胜率：<span class="hit-rate">${state.ratePct}%</span> &nbsp;·&nbsp; 剩余纯号码：<b>${state.remaining.length}</b> 个</div>
-                </div>
-                <div class="result-balls">${ballsHtml || '<span style="color:var(--danger);font-weight:700;font-size:12px;">⚠️ 全部杀光，请减少勾选</span>'}</div>
-                ${state.remaining.length ? '<button class="combo-copy-btn" onclick="copyComboResult()">📋 一键复制该结果</button>' : ''}
-            `;
-
-            if (!silent && state.remaining.length === 0) {
-                showToast('⚠️ 所选组合已杀完全部号码，请减少勾选', 'error');
-            }
-        }
-
-        function copyComboResult() {
-            const state = computeComboState();
-            if (!state) {
-                showToast('请先勾选杀项或生成组合结果', 'error');
-                return;
-            }
-            const d = currentReportData;
-            const period = d ? d.period : '--';
-            const balls = state.remaining.map(n => n < 10 ? '0'+n : n).join(' ');
-            const text =
-                `🎯【鹰眼通 · 组合过滤结果】第 ${period} 期\n\n` +
-                `🔗 已杀组合：${state.names.join(' + ')}\n` +
-                `📊 估算组合胜率：${state.ratePct}%\n` +
-                `✅ 剩余纯号码（${state.remaining.length} 个）：\n${balls || '无'}\n\n` +
-                `⚠️ 数据基于历史概率统计，仅供研究参考。`;
-            copyToClipboard(text, '✅ 组合过滤结果已复制');
-        }
-
-        function executeComboFilter() {
-            if (comboSelected.size === 0) {
-                showToast('请先勾选至少 1 项杀号', 'error');
-                return;
-            }
-            updateComboResult(true);
-            const el = document.getElementById('comboResult');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showToast('✅ 交叉过滤完成，纯号码已生成', 'success');
-        }
-
-        function generateCombos() {
-            const n = currentRenderList.length;
-            if (n < 2 || currentTestLen <= 0) return [];
-
-            const numSets = currentRenderList.map(it => new Set(it.numSet || []));
-            const rates = currentRenderList.map(it => it.stats.hits / currentTestLen);
-            const combos = [];
-
-            const enumerate = (k) => {
-                const idxs = [];
-                const dfs = (start, depth) => {
-                    if (depth === k) {
-                        const union = new Set();
-                        for (let i = 0; i < idxs.length; i++) {
-                            numSets[idxs[i]].forEach(x => union.add(x));
-                        }
-                        const remainCount = 49 - union.size;
-                        if (remainCount < 8) return;
-                        let rate = 1;
-                        for (let i = 0; i < idxs.length; i++) rate *= rates[idxs[i]];
-                        combos.push({ idxs: [...idxs], rate: rate * 100, remainCount });
-                        return;
-                    }
-                    for (let i = start; i <= n - (k - depth); i++) {
-                        idxs.push(i);
-                        dfs(i + 1, depth + 1);
-                        idxs.pop();
-                    }
-                };
-                dfs(0, 0);
-            };
-
-            enumerate(2);
-            enumerate(3);
-            enumerate(4);
-
-            combos.sort((a, b) => b.rate - a.rate);
-            return combos.slice(0, 8);
-        }
-
-        function renderComboRecommendation() {
-            const listEl = document.getElementById('comboRecommendList');
-            if (!listEl) return;
-
-            if (isComboLocked) {
-                listEl.innerHTML = '<div style="color:var(--dim);font-size:12px;text-align:center;padding:10px;">🔒 VIP 解锁后可查看推荐组合</div>';
-                return;
-            }
-
-            const combos = generateCombos();
-            if (combos.length === 0) {
-                listEl.innerHTML = '<div style="color:var(--dim);font-size:12px;text-align:center;padding:10px;">暂无可用组合</div>';
-                return;
-            }
-
-            listEl.innerHTML = combos.map((c, i) => {
-                const names = c.idxs.map(idx => currentRenderList[idx].title.replace(/剥离$/,'')).join(' + ');
-                return `<div class="combo-rec-item" onclick="applyCombo([${c.idxs.join(',')}])">
-                    <div class="combo-rec-rank">#${i+1}</div>
-                    <div class="combo-rec-info">
-                        <div class="combo-rec-name">${names}</div>
-                        <div class="combo-rec-meta">估算胜率 <b>${c.rate.toFixed(1)}%</b> · 剩余 <b>${c.remainCount}</b> 码</div>
-                    </div>
-                    <div class="combo-rec-apply">应用</div>
-                </div>`;
-            }).join('');
-        }
-
-        function applyCombo(idxs) {
-            const idSet = new Set(idxs.map(Number));
-            document.querySelectorAll('.kill-checkbox-input').forEach(cb => {
-                const idx = parseInt(cb.dataset.idx);
-                const checked = idSet.has(idx);
-                cb.checked = checked;
-                const item = cb.closest('.kill-item');
-                if (item) item.classList.toggle('selected', checked);
-            });
-            onComboCheckChange();
-            showToast('✅ 已应用推荐组合', 'success');
-        }
-
-        function recommendTop(k) {
-            if (!currentRenderList.length) { showToast('暂无数据', 'error'); return; }
-            const sorted = currentRenderList
-                .map((it, idx) => ({ idx, rate: it.stats.hits / currentTestLen }))
-                .sort((a, b) => b.rate - a.rate);
-            const idxs = sorted.slice(0, k).map(x => x.idx);
-            applyCombo(idxs);
-            showToast(`✅ 已自动勾选胜率 Top${idxs.length}`, 'success');
-        }
-
-        function clearCombo() {
-            applyCombo([]);
-        }
-
-        function generateShareReport() {
-            if (!currentReportData) {
-                showToast('请先执行剥离计算再复制', 'error');
-                return;
-            }
-            const d = currentReportData;
-            let text = '';
-
-            if (d.locked) {
-                text = `🔒【鹰眼通 AI 演算•大数据】第 ${d.period} 期\n\n系统检测到本期为双数期，已触发核心加密保护机制。\n🔥 高位剥离数据仅限 VIP 专属查看。\n\n👉 升级 VIP 解锁精准杀号与算法模型。\n#鹰眼通AI #量化预测 #数据加密`;
-                copyToClipboard(text, '✅ 已复制加密提示');
-                return;
-            }
-
-            const cardCount = getCardCount();
-            const cards = d.list.slice(0, cardCount);
-
-            let cardText = '';
-            cards.forEach((item, i) => {
-                const hits = item.stats.hits;
-                const rate = ((hits / d.testLen) * 100).toFixed(1);
-
-                let countLabel = `杀${d.count}`;
-                if (item.isF5) countLabel = '杀5码';
-                if (item.isF10) countLabel = '杀10码';
-
-                cardText += `【${i + 1}】${item.title.replace(/剥离$/,'')} (${countLabel})\n`;
-                cardText += `🎯 杀号：${item.val.join(', ')}\n`;
-                cardText += `📊 胜率 ${rate}% | 命中 ${hits}/${d.testLen}\n`;
-                cardText += `🔁 最大连对 ${item.stats.maxWin} | 最大连黑 ${item.stats.maxLoss} | 当前连对 ${item.stats.curWin}\n`;
-                cardText += `───────────────\n`;
-            });
-
-            let comboText = '';
-            const comboState = computeComboState();
-            if (comboState) {
-                const balls = comboState.remaining.map(n => n < 10 ? '0'+n : n).join(' ');
-                comboText =
-                    `\n🎯【组合过滤结果】\n` +
-                    `🔗 已杀组合：${comboState.names.join(' + ')}\n` +
-                    `📊 估算组合胜率：${comboState.ratePct}%\n` +
-                    `✅ 剩余纯号码（${comboState.remaining.length} 个）：\n${balls || '无'}\n`;
-            }
-
-            const primary = d.primary;
-            const primaryRate = ((primary.stats.hits / d.testLen) * 100).toFixed(1);
-
-            text = `🔥【鹰眼通 AI 演算•大数据】第 ${d.period} 期高危剥离报告\n\n` +
-                   `⚙️ 算法引擎：多因子滚动窗口回测 (近 ${d.testLen} 期)\n` +
-                   `🧠 策略模型：${d.strategyName}\n\n` +
-                   `🌟 胜率最高项：${primary.title.replace(/剥离$/,'')} -> ${primary.val.join(', ')} (胜率 ${primaryRate}%)\n\n` +
-                   `📌 预测卡 TOP${cards.length} 明细：\n\n` +
-                   cardText +
-                   comboText +
-                   `\n⚠️ 数据基于历史概率统计，仅供研究参考。\n` +
-                   `💬 长期稳定验证 / 解锁高级算法，请联系客服TG✈️@neyetone。`;
-
-            copyToClipboard(text, '✅ 完整推文已复制，快去发帖吧！');
-        }
-
-        async function startScan() {
-            const btn = document.getElementById('btnScan');
-            const modal = document.getElementById('calcModal');
-            const progressBar = document.getElementById('progressBar');
-            const logsContainer = document.getElementById('calcLogs');
-            const strategy = document.getElementById('selStrategy').value;
-
-            document.getElementById('vipModal').classList.remove('show');
-            modal.classList.add('show');
-            progressBar.style.width = '0%';
-            logsContainer.innerHTML = '';
-            btn.disabled = true;
-
-            let strategyName = 'AI Grid Search';
-            if (strategy === 'intersect') strategyName = 'Strict Intersect';
-            else if (strategy === 'combo') strategyName = 'Dual Track Combo';
-            else if (strategy === 'miss') strategyName = 'Single Miss Track';
-
-            document.getElementById('calcStrategyName').innerText = strategyName;
-
-            const logs = [
-                { text: "> [SYS] 建立数据分析连接...", type: "" },
-                { text: "> [SYNC] 拉取最新历史开奖数据...", type: "log-sys" },
-                { text: "> [DATA] 数据清洗完毕，执行格式校验.", type: "log-success" },
-                { text: "> [AI-CORE] 启动多维网格搜索模块...", type: "log-warn" },
-                { text: `> [SEARCH] 并发回测单轨、双轨、三轨算法矩阵...`, type: "log-warn" },
-                { text: "> [COMPUTE] 执行多周期历史回测与胜率计算...", type: "log-danger" },
-                { text: "> [OPTIMIZE] 深度对比不同策略与周期的绝对胜率...", type: "log-danger" },
-                { text: "> [DONE] 矩阵计算完毕，AI已锁定最高胜率组合.", type: "log-success" }
-            ];
-
-            let logIndex = 0;
-            const logTimer = setInterval(() => {
-                if (logIndex < logs.length) {
-                    const p = document.createElement('div');
-                    p.className = logs[logIndex].type;
-                    p.innerHTML = logs[logIndex].text;
-                    logsContainer.appendChild(p);
-                    logsContainer.scrollTop = logsContainer.scrollHeight;
-                    progressBar.style.width = ((logIndex + 1) / logs.length * 100) + '%';
-                    logIndex++;
-                } else {
-                    clearInterval(logTimer);
-                }
-            }, 200);
-
-            try {
-                const fetchPromise = fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(res => res.json());
-                const [raw, _] = await Promise.all([fetchPromise, new Promise(r => setTimeout(r, 1500))]);
-
-                SEQ = raw.map(x => ({
-                    period: x.period || x.issue,
-                    num: parseInt(x.num || x.number),
-                    date: x.date || x.time || x.openTime || null,
-                    flat: x.flat || x.codes || x.nums || null
-                })).filter(x => x.period && x.num > 0);
-
-                clearInterval(logTimer);
-                progressBar.style.width = '100%';
-                logsContainer.innerHTML = '<div class="log-success">> [SUCCESS] 数据同步与 AI 参数寻优完成！</div>';
-
-                renderLatestResult();
-                renderDashboard();
-
-            } catch (e) {
-                clearInterval(logTimer);
-                logsContainer.innerHTML = `<div class="log-danger">> [ERR] 数据同步失败，请检查网络或数据格式。</div>`;
-                console.error("数据加载失败:", e);
-            } finally {
-                setTimeout(() => {
-                    modal.classList.remove('show');
-                    btn.disabled = false;
-                }, 500);
-            }
-        }
-
-        function renderLatestResult() {
-            if (SEQ.length === 0) return;
-            const latest = SEQ[SEQ.length - 1];
-            const specialNum = latest.num;
-            const periodStr = latest.period.toString();
-
-            document.getElementById('latestPeriod').innerText = `第 ${periodStr} 期`;
-            let dateStr = latest.date ? latest.date.replace('T', ' ').substring(0, 16) : "--";
-            document.getElementById('latestDate').innerText = dateStr;
-
-            let flatNums = latest.flat || latest.codes || [];
-
-            if (flatNums.length !== 6) {
-                const seedFn = xmur3(periodStr);
-                const rng = mulberry32(seedFn());
-                flatNums = [];
-                while(flatNums.length < 6) {
-                    let r = Math.floor(rng() * 49) + 1;
-                    if (r !== specialNum && !flatNums.includes(r)) {
-                        flatNums.push(r);
-                    }
-                }
-                flatNums.sort((a,b)=>a-b);
-            }
-
-            let ballsHtml = '';
-            flatNums.forEach(num => {
-                let ballStr = num < 10 ? '0'+num : num;
-                ballsHtml += `<div class="ball-3d ${getWaveClass(num)}">${ballStr}</div>`;
-            });
-            ballsHtml += `<span class="plus-sign">+</span>`;
-            let specialStr = specialNum < 10 ? '0'+specialNum : specialNum;
-            ballsHtml += `<div class="ball-3d special ${getWaveClass(specialNum)}">${specialStr}</div>`;
-
-            document.getElementById('latestBallsContainer').innerHTML = ballsHtml;
-        }
-
-        function toggleDetail() {
-            const list = document.getElementById('detailList');
-            const btn = document.getElementById('detailToggle');
-            list.classList.toggle('open');
-            btn.classList.toggle('open');
-        }
-
-        function findOptimalParam() {
-            const count = parseInt(document.getElementById('selCount').value) || 1;
-            const strategies = (isVIP || !currentIsEvenPeriod) ? ['miss', 'combo', 'intersect'] : ['miss'];
-            
-            const maxAvailable = SEQ.length - 10;
-            let periods = [50, 100, 200, 300].filter(p => p <= maxAvailable);
-            if (periods.length === 0) periods = [maxAvailable];
-
-            let bestRate = -1;
-            let bestStrategy = 'miss';
-            let bestPeriod = periods[0];
-
-            for (let strat of strategies) {
-                for (let len of periods) {
-                    let start = SEQ.length - len;
-                    if (start < 10) start = 10;
-                    const actualTestLen = SEQ.length - start;
-                    
-                    if (actualTestLen <= 0) continue;
-
-                    let hits = 0;
-                    let histKN5 = [];
-
-                    for (let i = start; i < SEQ.length; i++) {
-                        const past = SEQ.slice(0, i).map(x => x.num);
-                        const real = SEQ[i].num;
-                        const pools = calcScores(past, strat, 5, histKN5, true);
-                        const kNums = pools.killNums;
-                        histKN5 = histKN5.concat(kNums).slice(-COOLDOWN_NUM);
-                        
-                        if (!kNums.includes(real)) hits++;
-                    }
-                    
-                    const rate = (hits / actualTestLen) * 100;
-                    
-                    if (rate > bestRate + 0.01) {
-                        bestRate = rate;
-                        bestStrategy = strat;
-                        bestPeriod = len;
-                    } else if (Math.abs(rate - bestRate) <= 0.01 && len > bestPeriod) {
-                        bestRate = rate;
-                        bestStrategy = strat;
-                        bestPeriod = len;
-                    }
-                }
-            }
-
-            return { bestStrategy, bestPeriod, bestRate: bestRate.toFixed(1) };
-        }
-
-        function renderDashboard() {
-            if (SEQ.length === 0) return;
-
-            comboSelected.clear();
-
-            const lastPeriodStr = SEQ[SEQ.length - 1].period.toString();
-            const nextPeriodNum = parseInt(lastPeriodStr.replace(/\D/g, '')) + 1;
-            const isEvenPeriod = nextPeriodNum % 2 === 0;
-
-            updateAccessUI(isEvenPeriod);
-
-            let strategy = document.getElementById('selStrategy').value;
-            let testLen = parseInt(document.getElementById('selPeriod').value);
-            const count = parseInt(document.getElementById('selCount').value) || 1;
-            
-            let isAutoTriggered = false;
-
-            if (strategy === 'auto') {
-                isAutoTriggered = true;
-                const optimal = findOptimalParam();
-                
-                document.getElementById('selStrategy').value = optimal.bestStrategy;
-                document.getElementById('selPeriod').value = optimal.bestPeriod.toString();
-                
-                strategy = optimal.bestStrategy;
-                testLen = optimal.bestPeriod;
-
-                setTimeout(() => {
-                    let sName = strategy === 'intersect' ? '三轨交集' : (strategy === 'combo' ? '双轨共振' : '极寒单轨');
-                    showToast(`🤖 AI 寻优完成：已锁定【${sName} · ${testLen}期】`, 'success');
-                }, 150);
-            }
-
-            let start = SEQ.length - testLen;
-            if (start < 10) start = 10;
-
-            const actualTestLen = SEQ.length - start;
-
-            const statKeys = ['kz','kt','khead','khalf','ksum','kdoor','kseg','kwuxing','ktailsum','kheadparity','kn5','kn10'];
-            const stats = {};
-            statKeys.forEach(k => {
-                stats[k] = { hits: 0, maxWin: 0, curWin: 0, curLoss: 0, maxLoss: 0, seq: [] };
-            });
-
-            let histKZ = [], histKT = [], histKHead = [], histKHalf = [], histKSum = [], histKDoor = [], histKSeg = [],
-                histKWuXing = [], histKTailSum = [], histKHeadParity = [], histKN5 = [], histKN10 = [];
-
-            for (let i = start; i < SEQ.length; i++) {
-                const past = SEQ.slice(0, i).map(x => x.num);
-                const real = SEQ[i].num;
-                let pools = calcScores(past, strategy, count, [], true);
-
-                const kZ = pickKillWithCooldown(pools.sortedZ, count, histKZ);
-                histKZ = histKZ.concat(kZ).slice(-COOLDOWN_ZODIAC);
-
-                const kT = pickKillWithCooldown(pools.sortedT, count, histKT);
-                histKT = histKT.concat(kT).slice(-COOLDOWN_ZODIAC);
-
-                const kHeadRaw = pickKillWithCooldown(pools.sortedHead, count, histKHead);
-                const kHead = kHeadRaw.map(h => h + "头");
-                histKHead = histKHead.concat(kHeadRaw).slice(-COOLDOWN_ZODIAC);
-
-                const kHalf = pickKillWithCooldown(pools.sortedHalf, count, histKHalf);
-                histKHalf = histKHalf.concat(kHalf).slice(-COOLDOWN_ZODIAC);
-
-                const kSum = pickKillWithCooldown(pools.sortedSum, count, histKSum);
-                histKSum = histKSum.concat(kSum).slice(-COOLDOWN_ZODIAC);
-
-                const kDoor = pickKillWithCooldown(pools.sortedDoor, count, histKDoor);
-                histKDoor = histKDoor.concat(kDoor).slice(-COOLDOWN_ZODIAC);
-
-                const kSeg = pickKillWithCooldown(pools.sortedSeg, count, histKSeg);
-                histKSeg = histKSeg.concat(kSeg).slice(-COOLDOWN_ZODIAC);
-
-                const kWuXing = pickKillWithCooldown(pools.sortedWuXing, count, histKWuXing);
-                histKWuXing = histKWuXing.concat(kWuXing).slice(-COOLDOWN_ZODIAC);
-
-                const kTailSum = pickKillWithCooldown(pools.sortedTailSum, count, histKTailSum);
-                histKTailSum = histKTailSum.concat(kTailSum).slice(-COOLDOWN_ZODIAC);
-
-                const kHeadParity = pickKillWithCooldown(pools.sortedHeadParity, count, histKHeadParity);
-                histKHeadParity = histKHeadParity.concat(kHeadParity).slice(-COOLDOWN_ZODIAC);
-
-                const pools5 = calcScores(past, strategy, 5, histKN5, true);
-                const kNums5 = pools5.killNums;
-                histKN5 = histKN5.concat(kNums5).slice(-COOLDOWN_NUM);
-
-                const pools10 = calcScores(past, strategy, 10, histKN10, true);
-                const kNums10 = pools10.killNums;
-                histKN10 = histKN10.concat(kNums10).slice(-COOLDOWN_NUM);
-
-                const realZ = getZodiac(real);
-                const realT = real % 10;
-                const realHead = getHead(real);
-                const realHalf = getHalfWave(real);
-                const realSum = getSumGroupReal(real);
-                const realDoor = getDoorGroup(real);
-                const realSeg = getSegGroup(real);
-                const realWuXing = getWuXing(real);
-                const realTailSum = getTailSum(real);
-                const realHeadParity = getHeadParity(real);
-
-                const updateStat = (key, isHit) => {
-                    stats[key].seq.push(isHit ? 1 : 0);
-                    if(isHit) {
-                        stats[key].hits++;
-                        stats[key].curWin++;
-                        stats[key].curLoss = 0;
-                        if(stats[key].curWin > stats[key].maxWin) stats[key].maxWin = stats[key].curWin;
-                    } else {
-                        stats[key].curWin = 0;
-                        stats[key].curLoss++;
-                        if(stats[key].curLoss > stats[key].maxLoss) stats[key].maxLoss = stats[key].curLoss;
-                    }
-                };
-
-                updateStat('kz', (!kZ.includes(realZ)));
-                updateStat('kt', (!kT.includes(realT)));
-                updateStat('khead', (!kHead.includes(realHead)));
-                updateStat('khalf', (!kHalf.includes(realHalf)));
-                updateStat('ksum', (!kSum.includes(realSum)));
-                updateStat('kdoor', (!kDoor.includes(realDoor)));
-                updateStat('kseg', (!kSeg.includes(realSeg)));
-                updateStat('kwuxing', (!kWuXing.includes(realWuXing)));
-                updateStat('ktailsum', (!kTailSum.includes(realTailSum)));
-                updateStat('kheadparity', (!kHeadParity.includes(realHeadParity)));
-                updateStat('kn5', (!kNums5.includes(real)));
-                updateStat('kn10', (!kNums10.includes(real)));
-            }
-
-            const currentPast = SEQ.map(x => x.num);
-            const nextPools = calcScores(currentPast, strategy, count, [], false);
-
-            const nextKZ = pickKillWithCooldown(nextPools.sortedZ, count, histKZ);
-            const nextKT = pickKillWithCooldown(nextPools.sortedT, count, histKT);
-            const nextKHeadRaw = pickKillWithCooldown(nextPools.sortedHead, count, histKHead);
-            const nextKHead = nextKHeadRaw.map(h => h + "头");
-            const nextKHalf = pickKillWithCooldown(nextPools.sortedHalf, count, histKHalf);
-
-            const nextKSum = pickKillWithCooldown(nextPools.sortedSum, count, histKSum);
-            const nextKDoor = pickKillWithCooldown(nextPools.sortedDoor, count, histKDoor);
-            const nextKSeg = pickKillWithCooldown(nextPools.sortedSeg, count, histKSeg);
-            const nextKWuXing = pickKillWithCooldown(nextPools.sortedWuXing, count, histKWuXing);
-            const nextKTailSum = pickKillWithCooldown(nextPools.sortedTailSum, count, histKTailSum);
-            const nextKHeadParity = pickKillWithCooldown(nextPools.sortedHeadParity, count, histKHeadParity);
-
-            const nextKN5 = calcScores(currentPast, strategy, 5, histKN5, false).killNums;
-            const nextKN10 = calcScores(currentPast, strategy, 10, histKN10, false).killNums;
-
-            const getRate = (hits) => ((hits / actualTestLen) * 100).toFixed(1);
-
-            let renderList = [
-                { title: "高危生肖剥离", val: nextKZ, stats: stats.kz, isF5: false, isF10: false, isInt: false },
-                { title: "高危头数剥离", val: nextKHead, stats: stats.khead, isF5: false, isF10: false, isInt: false },
-                { title: "冷门尾数剥离", val: nextKT.map(t=>t+"尾"), stats: stats.kt, isF5: false, isF10: false, isInt: false },
-                { title: "变异半波剥离", val: nextKHalf, stats: stats.khalf, isF5: false, isF10: false, isInt: false },
-                { title: "高危合数剥离", val: nextKSum, stats: stats.ksum, isF5: false, isF10: false, isInt: false },
-                { title: "高危门数剥离", val: nextKDoor, stats: stats.kdoor, isF5: false, isF10: false, isInt: false },
-                { title: "高危段位剥离", val: nextKSeg, stats: stats.kseg, isF5: false, isF10: false, isInt: false },
-                { title: "高危合尾剥离", val: nextKTailSum, stats: stats.ktailsum, isF5: false, isF10: false, isInt: false },
-                { title: "头数单双剥离", val: nextKHeadParity, stats: stats.kheadparity, isF5: false, isF10: false, isInt: false },
-                { title: "五行属性剥离", val: nextKWuXing, stats: stats.kwuxing, isF5: false, isF10: false, isInt: false },
-                { title: "精准号码剥离", val: nextKN5, stats: stats.kn5, isF5: true, isF10: false, isInt: true },
-                { title: "重火力覆盖", val: nextKN10, stats: stats.kn10, isF5: false, isF10: true, isInt: true }
-            ];
-
-            renderList.sort((a, b) => parseFloat(getRate(b.stats.hits)) - parseFloat(getRate(a.stats.hits)));
-
-            renderList.forEach(item => {
-                item.numSet = getNumbersForItem(item.title, item.val);
-            });
-
-            currentRenderList = renderList;
-            currentTestLen = actualTestLen;
-
-            const primary = renderList[0];
-            const locked = isEvenPeriod && !isVIP;
-            isComboLocked = locked;
-
-            let sName = strategy === 'intersect' ? '三轨交集' : (strategy === 'combo' ? '双轨共振' : '极寒单轨');
-            let strategyName = `${sName} ${testLen}期`;
-            if (isAutoTriggered) {
-                strategyName = `AI智能寻优 (${sName} ${testLen}期)`;
-            }
-
-            currentReportData = {
-                period: nextPeriodNum,
-                testLen: actualTestLen,
-                count: count,
-                primary: primary,
-                list: renderList,
-                locked: locked,
-                strategyName: strategyName,
-                sName: sName,
-                isAuto: isAutoTriggered,
-                strategy: strategy,
-                paramLen: testLen
-            };
-
-            const detailList = document.getElementById('detailList');
-            const overlay = document.getElementById('vipOverlay');
-            const killList = document.getElementById('killList');
-
-            if (locked) {
-                detailList.classList.add('vip-blur');
-                overlay.classList.add('show');
-            } else {
-                detailList.classList.remove('vip-blur');
-                overlay.classList.remove('show');
-            }
-
-            let html = '';
-            renderList.forEach((item, idx) => {
-                const rate = parseFloat(getRate(item.stats.hits));
-                let levelClass = '';
-                if (rate >= 92) levelClass = 'core';
-                else if (rate < 80) levelClass = 'low';
-
-                const valStr = item.val.join(', ');
-                let countLabel = `杀${count}`;
-                if(item.isF5) countLabel = "杀5码";
-                if(item.isF10) countLabel = "杀10码";
-
-                let rateColor = rate >= 90 ? 'var(--success)' : (rate >= 80 ? 'var(--accent)' : 'var(--danger)');
-                let badge = (item.isInt && strategy === 'intersect') ? '<span class="intersect-badge">三轨交集</span>' : '';
-
-                const smallTextClass = item.val.length >= 4 ? 'small-text' : '';
-
-                html += `
-                <div class="kill-item ${levelClass}" data-idx="${idx}">
-                    <label class="kill-checkbox" onclick="event.stopPropagation()">
-                        <input type="checkbox" class="kill-checkbox-input" data-idx="${idx}" onchange="onComboCheckChange()">
-                        <span class="kill-checkbox-mark"></span>
-                    </label>
-                    <div class="kill-info">
-                        <div class="kill-title">
-                            <span class="rank-dot"></span>
-                            ${item.title}
-                            <span style="color:var(--dim);font-weight:500;font-size:11px;">· ${countLabel}</span>
-                            ${badge}
-                        </div>
-                        <div class="kill-stat">
-                            <span><span class="stat-label">胜率</span> <span class="stat-rate" style="color:${rateColor}">${rate}%</span></span>
-                            <span><span class="stat-label">命中</span> <span class="stat-hit">${item.stats.hits}/${actualTestLen}</span></span>
-                            <span><span class="stat-label">连对</span> <span class="stat-hit">${item.stats.maxWin}</span></span>
-                            <span><span class="stat-label">连黑</span> <span class="stat-loss">${item.stats.maxLoss}</span></span>
-                            <span><span class="stat-label">当前</span> <span class="stat-hit">${item.stats.curWin}</span></span>
-                        </div>
-                    </div>
-                    <div class="kill-value ${smallTextClass}">${valStr}</div>
-                </div>
-                `;
-            });
-
-            killList.innerHTML = html;
-
-            renderConclusionCards();
-            renderComboRecommendation();
-            updateComboResult(true);
-
-            if (locked && !vipPromptShown) {
-                vipPromptShown = true;
-                setTimeout(() => {
-                    if (!isVIP && currentReportData && currentReportData.locked) {
-                        openVIP();
-                    }
-                }, 1000);
-            }
-        }
-
-        function initCardCountPills() {
-            const pills = document.querySelectorAll('.cc-pill');
-            pills.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    pills.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    renderConclusionCards();
-                });
-            });
-        }
-
-        window.onload = () => {
-            initVIPUI();
-            initCardCountPills();
-            startScan();
-        };
-    </script>
+  </div>
+
+  <script>
+    const FALLBACK_PRED = {
+      period: "2026362",
+      ganzhi_day: "丙子",
+      top16_nums: [8, 9, 10, 15, 19, 25, 28, 36, 37, 39, 49],
+      top16_zodiacs: ["豬", "狗", "雞", "龍", "鼠", "馬", "兔", "虎", "猴", "羊"]
+    };
+
+    const FALLBACK_METRICS = {
+      total_draws: 361,
+      baseline_stats_only: { periods: 251, log_loss: 0.099625, hit16_rate: 0.3386, flat1600_pnl_odds47: -2100 },
+      with_ganzhi_calendar: { periods: 251, log_loss: 0.099634, hit16_rate: 0.3426, flat1600_pnl_odds47: 2600 }
+    };
+
+    let currentMetrics = FALLBACK_METRICS;
+    let ledger = [];
+
+    function fmtPnl(v) {
+      const cls = v >= 0 ? "pos" : "neg";
+      const sign = v > 0 ? "+" : "";
+      return `<span class="${cls}">${sign}${v.toLocaleString()}</span>`;
+    }
+
+    function renderPrediction(data) {
+      document.getElementById("predPeriod").textContent = data.period ?? "-";
+      document.getElementById("predGanzhi").textContent = data.ganzhi_day ?? "-";
+      const ballsEl = document.getElementById("predBalls");
+      ballsEl.innerHTML = (data.top16_nums || [])
+        .map(n => `<div class="ball">${String(n).padStart(2, "0")}</div>`)
+        .join("");
+      const tagsEl = document.getElementById("predZodiacs");
+      tagsEl.innerHTML = (data.top16_zodiacs || [])
+        .map(z => `<span class="tag">${z}</span>`)
+        .join("");
+    }
+
+    function renderMetrics(data) {
+      currentMetrics = data;
+      document.getElementById("totalDraws").textContent = data.total_draws ?? "-";
+      const rows = [
+        ["純統計基線", data.baseline_stats_only],
+        ["加干支曆法", data.with_ganzhi_calendar]
+      ].filter(([, r]) => r);
+
+      document.getElementById("metricsBody").innerHTML = rows.map(([label, r]) => `
+        <tr>
+          <td>${label}</td>
+          <td>${r.periods}</td>
+          <td>${(r.hit16_rate * 100).toFixed(2)}%</td>
+          <td>${fmtPnl(r.flat1600_pnl_odds47)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLedger() {
+      const stakeSum = ledger.reduce((a, x) => a + x.stake, 0);
+      const payoutSum = ledger.reduce((a, x) => a + x.payout, 0);
+      const pnlSum = payoutSum - stakeSum;
+
+      document.getElementById("sumStake").textContent = stakeSum.toLocaleString();
+      document.getElementById("sumPayout").textContent = payoutSum.toLocaleString();
+      document.getElementById("sumPnl").innerHTML = fmtPnl(pnlSum);
+
+      document.getElementById("ledgerBody").innerHTML = ledger.slice(-50).reverse().map(x => `
+        <tr>
+          <td>#${x.idx}</td>
+          <td>${x.hit ? '<span class="pos">命中</span>' : '<span class="neg">未中</span>'}</td>
+          <td>${x.stake.toLocaleString()}</td>
+          <td>${x.payout.toLocaleString()}</td>
+          <td>${fmtPnl(x.pnl)}</td>
+          <td>${fmtPnl(x.cumPnl)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadRemoteJson() {
+      const bases = ["./macsha-ml/output", "./output"];
+      let loadedPred = false;
+      let loadedMetrics = false;
+
+      for (const base of bases) {
+        try {
+          const [pRes, mRes] = await Promise.all([
+            fetch(`${base}/predictions.json`, { cache: "no-store" }),
+            fetch(`${base}/metrics.json`, { cache: "no-store" })
+          ]);
+          if (pRes.ok) {
+            renderPrediction(await pRes.json());
+            loadedPred = true;
+          }
+          if (mRes.ok) {
+            renderMetrics(await mRes.json());
+            loadedMetrics = true;
+          }
+          if (loadedPred || loadedMetrics) {
+            document.getElementById("status").textContent = `已從 ${base} 同步最新 JSON。`;
+            return;
+          }
+        } catch (_) {}
+      }
+      renderPrediction(FALLBACK_PRED);
+      renderMetrics(FALLBACK_METRICS);
+      document.getElementById("status").textContent = "未偵測到遠端 JSON，已載入預設樣本（可用上方按鈕選本地檔案）。";
+    }
+
+    function bindFileInput(inputId, onLoad, label) {
+      document.getElementById(inputId).addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const json = JSON.parse(await file.text());
+        onLoad(json);
+        document.getElementById("status").textContent = `已載入本地 ${label}（${file.name}）。`;
+      });
+    }
+
+    document.getElementById("btnRunSim").addEventListener("click", () => {
+      const periods = Math.max(1, Math.min(500, Number(document.getElementById("simPeriods").value) || 20));
+      const unit = Math.max(1, Number(document.getElementById("unitStake").value) || 100);
+      const rate = currentMetrics?.with_ganzhi_calendar?.hit16_rate ?? 0.3426;
+      const stake = unit * 16;
+
+      let cumPnl = ledger.length ? ledger[ledger.length - 1].cumPnl : 0;
+      const startIdx = ledger.length + 1;
+
+      for (let i = 0; i < periods; i++) {
+        const hit = Math.random() < rate;
+        const payout = hit ? unit * 47 : 0;
+        const pnl = payout - stake;
+        cumPnl += pnl;
+        ledger.push({ idx: startIdx + i, hit, stake, payout, pnl, cumPnl });
+      }
+      renderLedger();
+    });
+
+    document.getElementById("btnResetSim").addEventListener("click", () => {
+      ledger = [];
+      renderLedger();
+    });
+
+    document.getElementById("btnReload").addEventListener("click", loadRemoteJson);
+    bindFileInput("filePred", renderPrediction, "predictions.json");
+    bindFileInput("fileMetrics", renderMetrics, "metrics.json");
+
+    loadRemoteJson();
+    renderLedger();
+  </script>
 </body>
 </html>
