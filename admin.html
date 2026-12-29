@@ -1,0 +1,8 @@
+const res = await fetch("/api/admin/points/add", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-admin-secret": secret,
+  },
+  body: JSON.stringify({ email, userId, amount, note }),
+});
