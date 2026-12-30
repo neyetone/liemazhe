@@ -967,146 +967,155 @@
     .btn-unlock:hover { box-shadow: 0 0 28px rgba(255,107,53,0.7); transform: translateY(-1px); }
     .btn-unlock:disabled { opacity: 0.5; cursor: wait; }
 
-    /* ===== 新增：升级 VIP 介绍页 ===== */
-    .vip-page { padding: 16px; }
-    .vip-hero {
+    /* ===== 参考图风格：标准版 & 专业版 VIP 双卡片 ===== */
+    .vip-page { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .tier-card {
         position: relative;
-        padding: 22px 18px;
         border-radius: 18px;
-        background:
-            radial-gradient(circle at 90% 10%, rgba(255,107,53,0.22), transparent 55%),
-            radial-gradient(circle at 10% 90%, rgba(252,211,77,0.12), transparent 50%),
-            linear-gradient(135deg, rgba(24,18,38,0.95), rgba(8,10,20,0.98));
-        border: 1px solid rgba(255,107,53,0.4);
-        box-shadow: 0 0 30px -10px rgba(255,107,53,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
-        text-align: center;
-        margin-bottom: 14px;
+        padding: 18px;
+        background: linear-gradient(160deg, rgba(16, 26, 46, 0.94) 0%, rgba(8, 12, 24, 0.98) 100%);
+        border: 1px solid rgba(0, 229, 255, 0.25);
+        box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         overflow: hidden;
     }
-    .vip-badge {
-        display: inline-block;
-        font-size: 10px;
-        font-weight: 900;
-        font-family: var(--mono);
-        color: var(--amber);
-        background: rgba(252,211,77,0.12);
-        border: 1px solid rgba(252,211,77,0.35);
-        padding: 3px 10px;
-        border-radius: 999px;
-        letter-spacing: 1px;
-        margin-bottom: 10px;
-    }
-    .vip-hero-title {
-        font-size: 20px;
-        font-weight: 900;
-        color: #fff;
-        margin-bottom: 8px;
-        text-shadow: 0 0 14px rgba(255,107,53,0.5);
-        letter-spacing: 0.5px;
-    }
-    .vip-hero-sub {
-        font-size: 11px;
-        color: var(--text-2);
-        font-family: var(--mono);
-        line-height: 1.7;
-    }
-    .vip-benefit-list {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        margin-bottom: 14px;
-    }
-    .vip-benefit-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 11px;
-        padding: 13px 14px;
-        background: var(--glass);
-        border: 1px solid var(--line);
-        border-radius: 13px;
-    }
-    .vip-b-icon {
-        width: 34px; height: 34px;
-        border-radius: 10px;
-        background: rgba(255,107,53,0.12);
-        border: 1px solid rgba(255,107,53,0.3);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 16px;
-        flex-shrink: 0;
-    }
-    .vip-b-body { flex: 1; min-width: 0; }
-    .vip-b-title {
-        font-size: 13px; font-weight: 800; color: var(--text);
-        margin-bottom: 3px;
-    }
-    .vip-b-desc {
-        font-size: 11px; color: var(--text-2);
-        line-height: 1.5; font-family: var(--mono);
-    }
-    .vip-tg-card {
+    .tier-card.pro {
+        border-color: rgba(255, 180, 70, 0.35);
         background:
-            radial-gradient(circle at 100% 0%, rgba(0,229,255,0.12), transparent 55%),
-            rgba(12,22,42,0.9);
-        border: 1px solid var(--line-strong);
-        border-radius: 16px;
-        padding: 18px 16px;
-        text-align: center;
-        margin-bottom: 12px;
-        box-shadow: 0 0 24px -10px rgba(0,229,255,0.35);
+            radial-gradient(circle at 88% 12%, rgba(255, 107, 53, 0.14), transparent 55%),
+            linear-gradient(160deg, rgba(24, 21, 34, 0.96) 0%, rgba(9, 10, 18, 0.99) 100%);
     }
-    .vip-tg-label {
-        font-size: 11px; color: var(--text-2);
-        font-family: var(--mono);
-        margin-bottom: 8px;
+    .tier-ribbon {
+        position: absolute; top: 0; right: 0;
+        font-size: 10px; font-weight: 800;
+        padding: 4px 11px;
+        border-bottom-left-radius: 10px;
         letter-spacing: 0.5px;
-    }
-    .vip-tg-id {
-        display: inline-block;
         font-family: var(--mono);
-        font-size: 20px;
-        font-weight: 800;
-        color: var(--cyan);
-        padding: 8px 18px;
-        background: rgba(0,229,255,0.08);
-        border: 1px dashed var(--line-strong);
-        border-radius: 10px;
+    }
+    .tier-card.std .tier-ribbon {
+        background: rgba(0, 180, 255, 0.22);
+        color: #7CE8FF;
+        border-left: 1px solid rgba(0, 229, 255, 0.3);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+    }
+    .tier-card.pro .tier-ribbon {
+        background: rgba(255, 165, 50, 0.22);
+        color: var(--amber);
+        border-left: 1px solid rgba(252, 211, 77, 0.35);
+        border-bottom: 1px solid rgba(252, 211, 77, 0.35);
+    }
+    .tier-head {
+        display: flex; align-items: center; gap: 12px;
         margin-bottom: 14px;
-        text-shadow: 0 0 12px rgba(0,229,255,0.5);
-        letter-spacing: 1px;
-        user-select: text;
     }
-    .vip-tg-actions {
-        display: flex;
-        gap: 8px;
+    .tier-icon {
+        width: 42px; height: 42px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px; flex-shrink: 0;
     }
-    .btn-tg-link {
-        flex: 1.3;
-        display: flex; align-items: center; justify-content: center; gap: 6px;
-        padding: 12px;
-        background: linear-gradient(135deg, #2AABEE, #229ED9);
-        color: #fff;
-        text-decoration: none;
-        border-radius: 11px;
+    .tier-card.std .tier-icon {
+        background: linear-gradient(145deg, rgba(255,107,53,0.22), rgba(160,35,20,0.28));
+        border: 1px solid rgba(255,107,53,0.35);
+    }
+    .tier-card.pro .tier-icon {
+        background: linear-gradient(145deg, rgba(252,211,77,0.22), rgba(160,90,10,0.28));
+        border: 1px solid rgba(252,211,77,0.38);
+    }
+    .tier-name { font-size: 16px; font-weight: 900; color: #fff; line-height: 1.25; }
+    .tier-sub { font-size: 11px; color: var(--text-2); margin-top: 2px; font-family: var(--mono); }
+
+    .tier-price-row {
+        display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+    .tier-price {
+        font-family: var(--mono);
+        font-size: 28px; font-weight: 800; line-height: 1;
+    }
+    .tier-card.std .tier-price { color: var(--amber); text-shadow: 0 0 14px rgba(252,211,77,0.35); }
+    .tier-card.pro .tier-price { color: #FFB84D; text-shadow: 0 0 14px rgba(255,184,77,0.35); }
+    .tier-unit { font-size: 12px; color: var(--text-2); font-family: var(--mono); }
+    .tier-strike {
+        font-size: 12px; color: var(--dim);
+        text-decoration: line-through; font-family: var(--mono);
+    }
+    .tier-note-pill {
+        font-size: 10px; color: var(--neon);
+        background: rgba(0,255,136,0.10);
+        border: 1px solid rgba(0,255,136,0.28);
+        padding: 2px 7px; border-radius: 6px; font-family: var(--mono);
+    }
+
+    .tier-features {
+        list-style: none;
+        display: flex; flex-direction: column; gap: 7px;
+        margin-bottom: 14px;
         font-size: 12px;
-        font-weight: 900;
-        box-shadow: 0 0 18px rgba(42,171,238,0.4);
-        transition: all 0.2s;
     }
-    .btn-tg-link:hover { transform: translateY(-1px); box-shadow: 0 0 24px rgba(42,171,238,0.6); }
-    .btn-tg-copy {
-        flex: 1;
-        padding: 12px;
-        background: rgba(0,229,255,0.08);
+    .tier-features li { display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .tier-features li.off { color: var(--dim); }
+    .feat-ok { color: var(--neon); font-weight: 900; font-family: var(--mono); }
+    .feat-no { color: var(--dim); font-weight: 900; font-family: var(--mono); }
+
+    .tier-metrics {
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        font-size: 11px; color: var(--text-2); font-family: var(--mono);
+        margin-bottom: 14px;
+    }
+    .tier-metrics b { color: #fff; }
+    .tier-metrics .hit-tag { color: var(--cyan); font-weight: 800; }
+
+    .tier-cta {
+        width: 100%; padding: 13px 14px;
+        border: none; border-radius: 12px;
+        font-size: 13px; font-weight: 900;
+        cursor: pointer; font-family: inherit;
+        letter-spacing: 0.4px;
+        transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .tier-cta:active { transform: scale(0.98); }
+    .tier-cta.std-btn {
+        background: linear-gradient(90deg, #1E88E5, #00E5FF);
+        color: #041320;
+        box-shadow: 0 6px 22px rgba(0, 229, 255, 0.28);
+    }
+    .tier-cta.pro-btn {
+        background: linear-gradient(90deg, #FF5A36, #F7B733);
+        color: #1A0B02;
+        box-shadow: 0 6px 22px rgba(255, 130, 50, 0.32);
+    }
+
+    .vip-tg-box {
+        border-radius: 16px;
+        padding: 15px 16px;
+        background: rgba(12, 22, 42, 0.85);
         border: 1px solid var(--line-strong);
-        color: var(--cyan);
-        border-radius: 11px;
-        font-size: 12px;
-        font-weight: 800;
-        cursor: pointer;
-        font-family: inherit;
-        transition: all 0.2s;
+        text-align: center;
     }
-    .btn-tg-copy:hover { background: rgba(0,229,255,0.16); }
+    .vip-tg-title { font-size: 11px; color: var(--text-2); font-family: var(--mono); margin-bottom: 8px; }
+    .vip-tg-handle {
+        display: inline-block;
+        font-family: var(--mono); font-size: 17px; font-weight: 800; color: var(--cyan);
+        padding: 6px 16px; border-radius: 9px;
+        background: rgba(0,229,255,0.08); border: 1px dashed var(--line-strong);
+        margin-bottom: 12px; user-select: text;
+    }
+    .vip-tg-btns { display: flex; gap: 8px; }
+    .vip-tg-link {
+        flex: 1.3; display: flex; align-items: center; justify-content: center; gap: 6px;
+        padding: 11px; border-radius: 10px; text-decoration: none;
+        background: linear-gradient(135deg, #2AABEE, #229ED9);
+        color: #fff; font-size: 12px; font-weight: 900;
+    }
+    .vip-tg-copy {
+        flex: 1; padding: 11px; border-radius: 10px;
+        background: rgba(0,229,255,0.08); border: 1px solid var(--line-strong);
+        color: var(--cyan); font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
 
     /* ===== 我的页 ===== */
     .me-page { padding: 16px; }
@@ -1456,8 +1465,8 @@
                     <polygon points="12,2 22,8 22,16 12,22 2,16 2,8"/>
                     <circle cx="12" cy="12" r="3" fill="currentColor"/>
                 </svg>
-                <span class="main-name">猎码者AI六合助手</span>
-                <span class="sub-name">AI v3.1</span>
+                <span class="main-name">猎码者</span>
+                <span class="sub-name">AI六合助手 v3.1</span>
             </div>
             <div class="status-indicator">LIVE</div>
         </div>
@@ -1551,7 +1560,7 @@
                     <div class="conc-detail" id="concDetail"></div>
                 </div>
                 <div class="conc-footer">
-                    <span class="conc-watermark">📢 鹰眼通 AI 演算统计</span>
+                    <span class="conc-watermark">📢猎码者 AI 模型统计</span>
                     <span id="concPeriod">第 -- 期</span>
                 </div>
             </div>
@@ -1597,65 +1606,83 @@
             </div>
         </div>
 
-        <!-- ===== Tab 4: 升级 VIP 介绍页（新增） ===== -->
+        <!-- ===== Tab 4: 升级 VIP 介绍页（标准版 & 专业版 VIP） ===== -->
         <div class="tab-page" id="tab-vip">
             <div class="vip-page">
-                <div class="vip-hero">
-                    <div class="vip-badge">VIP PRIVILEGE</div>
-                    <div class="vip-hero-title">👑 升级 鹰眼通 VIP 会员</div>
-                    <div class="vip-hero-sub">
-                        单数期全部功能免费体验<br>
-                        开通 VIP 解锁双数期核心加密数据与全套高阶策略
+                <!-- 标准版卡片 -->
+                <div class="tier-card std">
+                    <div class="tier-ribbon">推荐</div>
+                    <div class="tier-head">
+                        <div class="tier-icon">🔥</div>
+                        <div>
+                            <div class="tier-name">标准版</div>
+                            <div class="tier-sub">12 项模型策略 + 胜率 + 回测</div>
+                        </div>
                     </div>
+                    <div class="tier-price-row">
+                        <span class="tier-price">288</span>
+                        <span class="tier-unit">/ 月</span>
+                        <span class="tier-note-pill">季卡 588（约 196/月）</span>
+                    </div>
+                    <ul class="tier-features">
+                        <li><span class="feat-ok">✓</span> 12 项杀号模型策略全含</li>
+                        <li><span class="feat-ok">✓</span> 胜率 + 命中 + 连对统计</li>
+                        <li><span class="feat-ok">✓</span> 历史回测明细</li>
+                        <li><span class="feat-ok">✓</span> 一键复制 + 分享卡</li>
+                        <li class="off"><span class="feat-no">✕</span> AI 寻优 + 组合过滤</li>
+                    </ul>
+                    <div class="tier-metrics">
+                        <span>👥 <b>35,801</b> 人使用</span>
+                        <span class="hit-tag">最近 1 期命中 1/1</span>
+                    </div>
+                    <button class="tier-cta std-btn" onclick="contactVipPlan('标准版（月卡 288 / 季卡 588）')">
+                        ▶ 联系客服开通标准版
+                    </button>
                 </div>
 
-                <div class="section-title">VIP 专属核心权益</div>
-                <div class="vip-benefit-list">
-                    <div class="vip-benefit-item">
-                        <div class="vip-b-icon">🔓</div>
-                        <div class="vip-b-body">
-                            <div class="vip-b-title">双数期核心数据全解锁</div>
-                            <div class="vip-b-desc">解除偶数期模糊与加密限制，实时查看全部高危剥离结果与历史回测条。</div>
+                <!-- 专业版 VIP 卡片 -->
+                <div class="tier-card pro">
+                    <div class="tier-ribbon">VIP</div>
+                    <div class="tier-head">
+                        <div class="tier-icon">👑</div>
+                        <div>
+                            <div class="tier-name">专业版 VIP</div>
+                            <div class="tier-sub">标准版 + AI + 组合 + 多周期</div>
                         </div>
                     </div>
-                    <div class="vip-benefit-item">
-                        <div class="vip-b-icon">🤖</div>
-                        <div class="vip-b-body">
-                            <div class="vip-b-title">AI 智能网格寻优模型</div>
-                            <div class="vip-b-desc">并发回测极寒单轨、双轨共振、三轨交集三大矩阵，自动锁定当前最高胜率周期。</div>
-                        </div>
+                    <div class="tier-price-row">
+                        <span class="tier-price">1288</span>
+                        <span class="tier-unit">/ 年</span>
+                        <span class="tier-strike">原价 3456</span>
+                        <span class="tier-note-pill">折合约 107/月</span>
                     </div>
-                    <div class="vip-benefit-item">
-                        <div class="vip-b-icon">📊</div>
-                        <div class="vip-b-body">
-                            <div class="vip-b-title">全部 12 项杀号组合策略</div>
-                            <div class="vip-b-desc">涵盖杀肖、杀头、杀尾、半波、合数、门数、段位、合尾、五行、五码与十码全明细。</div>
-                        </div>
+                    <ul class="tier-features">
+                        <li><span class="feat-ok">✓</span> 标准版全部功能</li>
+                        <li><span class="feat-ok">✓</span> AI 智能寻优</li>
+                        <li><span class="feat-ok">✓</span> 组合过滤（自由勾选）</li>
+                        <li><span class="feat-ok">✓</span> 多周期回测 30~300 期</li>
+                        <li><span class="feat-ok">✓</span> 自定义杀数 1~10</li>
+                        <li><span class="feat-ok">✓</span> 双数期加密全解锁</li>
+                    </ul>
+                    <div class="tier-metrics">
+                        <span>👥 <b>21,455</b> 人使用</span>
+                        <span class="hit-tag">最近 5 期命中 5/5</span>
                     </div>
-                    <div class="vip-benefit-item">
-                        <div class="vip-b-icon">🧩</div>
-                        <div class="vip-b-body">
-                            <div class="vip-b-title">交叉过滤与 Top8 智能推荐</div>
-                            <div class="vip-b-desc">不限期号自由勾选杀项交叉去重，一键生成纯号码并支持复制分享报告。</div>
-                        </div>
-                    </div>
+                    <button class="tier-cta pro-btn" onclick="contactVipPlan('专业版 VIP（年卡 1288）')">
+                        ▶ 联系客服开通专业版 VIP
+                    </button>
                 </div>
 
-                <div class="section-title">联系客服开通 VIP</div>
-                <div class="vip-tg-card">
-                    <div class="vip-tg-label">官方唯一 Telegram 客服号（点击复制或直连）</div>
-                    <div class="vip-tg-id" id="vipTgText">@neyetone</div>
-                    <div class="vip-tg-actions">
-                        <a class="btn-tg-link" href="https://t.me/neyetone" target="_blank" rel="noopener noreferrer">✈️ 联系 Telegram 客服</a>
-                        <button class="btn-tg-copy" onclick="copyTgId()">📋 复制 TG 号</button>
+                <!-- TG 客服开通区 -->
+                <div class="vip-tg-box">
+                    <div class="vip-tg-title">联系官方 Telegram 客服开通并领取卡密</div>
+                    <div class="vip-tg-handle" id="vipTgText">@neyetone</div>
+                    <div class="vip-tg-btns">
+                        <a class="vip-tg-link" href="https://t.me/neyetone" target="_blank" rel="noopener noreferrer">✈️ 打开 TG 客服</a>
+                        <button class="vip-tg-copy" onclick="copyTgId()">📋 复制 TG 号</button>
                     </div>
-                    <div style="font-size:10px;color:var(--dim);margin-top:12px;line-height:1.6;font-family:var(--mono);">
-                        添加客服后发送「开通VIP」获取专属卡密<br>
-                        支持快速验证，开通即刻解锁全部权益
-                    </div>
+                    <button class="btn-unlock" style="width:100%;margin-top:12px;padding:11px;" onclick="openVIP()">已有卡密？立即输入解锁</button>
                 </div>
-
-                <button class="btn-unlock" style="width:100%;padding:12px;font-size:13px;" onclick="openVIP()">已有卡密？立即输入解锁</button>
             </div>
         </div>
 
@@ -1727,10 +1754,10 @@
         <div class="vip-modal-content">
             <div class="vip-modal-close" onclick="document.getElementById('vipModal').classList.remove('show')">×</div>
             <div style="color: var(--orange); font-size: 16px; font-weight: 900; margin-bottom: 10px; text-shadow: 0 0 12px rgba(255,107,53,0.5);">🔒 升级 VIP 权限</div>
-            <div style="font-size: 11px; color: var(--text-2); margin-bottom: 18px; line-height: 1.8; font-family: var(--mono);">
+            <div style="font-size: 11px; color: var(--text-2); margin-bottom: 14px; line-height: 1.8; font-family: var(--mono);">
                 单期数全部功能免费使用。<br>
-                双期数（偶数期）核心预测数据为 VIP 专享，<br>
-                输入卡密即可解锁。
+                双期数核心预测数据为 VIP 专享，<br>
+                联系客服 <b style="color:var(--cyan);">@neyetone</b> 获取卡密。
             </div>
             <input type="text" id="vipCardInputModal" class="vip-input" placeholder="请输入卡密" autocomplete="off">
             <button class="btn-unlock" style="width: 100%; padding: 12px; font-size: 13px;" id="vipVerifyBtnModal" onclick="verifyCard(true)">立即验证并解锁</button>
@@ -1738,13 +1765,19 @@
     </div>
 
     <script>
-        // ============================================================
-        //  客服 TG 号配置（如需更换，直接修改此处即可）
-        // ============================================================
         const TG_USERNAME = '@neyetone';
+        const TG_URL = 'https://t.me/neyetone';
 
         function copyTgId() {
             copyToClipboard(TG_USERNAME, '✅ 客服 TG 号已复制：' + TG_USERNAME);
+        }
+
+        function contactVipPlan(planLabel) {
+            const msg = `你好，我想开通鹰眼通 ${planLabel}，请发卡密与付款方式。`;
+            copyToClipboard(msg, `✅ 已复制咨询话术，请向 ${TG_USERNAME} 发送`);
+            setTimeout(() => {
+                window.open(TG_URL, '_blank', 'noopener,noreferrer');
+            }, 350);
         }
 
         // ============================================================
@@ -1890,15 +1923,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        document.getElementById('selStrategy').addEventListener('change', function() {
-            renderDashboard();
-        });
-        document.getElementById('selPeriod').addEventListener('change', function() {
-            renderDashboard();
-        });
-        document.getElementById('selCount').addEventListener('change', function() {
-            renderDashboard();
-        });
+        document.getElementById('selStrategy').addEventListener('change', () => renderDashboard());
+        document.getElementById('selPeriod').addEventListener('change', () => renderDashboard());
+        document.getElementById('selCount').addEventListener('change', () => renderDashboard());
 
         function openVIP() { document.getElementById('vipModal').classList.add('show'); }
 
@@ -2100,9 +2127,7 @@
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(() => {
                     showToast(okMsg || '✅ 已复制到剪贴板', 'success');
-                }).catch(() => {
-                    fallbackCopy(text, okMsg);
-                });
+                }).catch(() => fallbackCopy(text, okMsg));
             } else {
                 fallbackCopy(text, okMsg);
             }
@@ -2181,12 +2206,9 @@
             const concCurWin = document.getElementById('concCurWin');
 
             concPeriod.innerText = `第 ${nextPeriodNum} 期`;
-
-            if (d.isAuto) {
-                concLabelText.innerHTML = `<span class="dot"></span> AI锁定最高：${primary.title} (${sName} ${d.paramLen}期)`;
-            } else {
-                concLabelText.innerHTML = `<span class="dot"></span> 最高胜率项：${primary.title}`;
-            }
+            concLabelText.innerHTML = d.isAuto
+                ? `<span class="dot"></span> AI锁定最高：${primary.title} (${sName} ${d.paramLen}期)`
+                : `<span class="dot"></span> 最高胜率项：${primary.title}`;
 
             if (locked) {
                 concValue.innerHTML = '<span style="opacity:.55; letter-spacing:6px;">🔒 🔒 🔒</span>';
@@ -2398,7 +2420,7 @@
             resultEl.innerHTML = `
                 <div class="combo-summary">
                     <div>已杀组合：<b>${state.names.join(' + ')}</b></div>
-                    <div></span> &nbsp;·&nbsp; 剩余纯号码：<b>${state.remaining.length}</b> 个</div>
+                    <div>剩余纯号码：<b>${state.remaining.length}</b> 个</div>
                 </div>
                 <div class="result-balls">${ballsHtml || '<span style="color:var(--red);font-weight:800;font-size:11px;font-family:var(--mono);">⚠️ 全部杀光，请减少勾选</span>'}</div>
                 ${state.remaining.length ? '<button class="combo-copy-btn" onclick="copyComboResult()">📋 一键复制该结果</button>' : ''}
@@ -2412,10 +2434,7 @@
         function copyComboResult() {
             if (!ensureComboVip()) return;
             const state = computeComboState();
-            if (!state) {
-                showToast('请先勾选杀项或生成组合结果', 'error');
-                return;
-            }
+            if (!state) { showToast('请先勾选杀项或生成组合结果', 'error'); return; }
             const d = currentReportData;
             const period = d ? d.period : '--';
             const balls = state.remaining.map(n => n < 10 ? '0'+n : n).join(' ');
@@ -2541,7 +2560,6 @@
             applyCombo([]);
         }
 
-        // ===== 新版复制报告 =====
         function generateShareReport() {
             if (!currentReportData) {
                 showToast('请先执行剥离计算再复制', 'error');
@@ -2558,23 +2576,16 @@
                     `期号：第 ${d.period} 期\n` +
                     `状态：🔒 双数期加密保护\n\n` +
                     `系统检测到本期为双数期，核心数据仅限 VIP 查看。\n` +
-                    `升级 VIP 解锁精准杀号与算法模型。\n` +
+                    `联系客服开通 VIP：${TG_USERNAME}\n` +
                     `━━━━━━━━━━━━━━━━━━`;
                 copyToClipboard(text, '✅ 已复制加密提示');
                 return;
             }
 
-            const cards = d.list;
-
             let cardText = '';
-            cards.forEach((item, i) => {
+            d.list.forEach((item, i) => {
                 const hits = item.stats.hits;
                 const rate = ((hits / d.testLen) * 100).toFixed(1);
-
-                let countLabel = `杀${d.count}`;
-                if (item.isF5) countLabel = '杀5码';
-                if (item.isF10) countLabel = '杀10码';
-
                 cardText += `${i + 1}. ${item.title} · 胜率 ${rate}% · 命中 ${hits}/${d.testLen}\n`;
                 cardText += `   杀号：${item.val.join(', ')}\n`;
                 cardText += `   连对 ${item.stats.maxWin} / 连黑 ${item.stats.maxLoss} / 当前 ${item.stats.curWin}\n`;
@@ -2609,7 +2620,6 @@
             copyToClipboard(text, '✅ 完整报告已复制');
         }
 
-        // ===== AI 跑数弹窗 =====
         function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
         async function runAIWithModal() {
@@ -2654,20 +2664,15 @@
             }
 
             await calcPromise;
-            if (!optimal) {
-                optimal = { bestStrategy: 'miss', bestPeriod: 50, bestRate: '0.0' };
-            }
+            if (!optimal) optimal = { bestStrategy: 'miss', bestPeriod: 50, bestRate: '0.0' };
 
             const sNameMap = { miss: '极寒单轨', combo: '双轨共振', intersect: '三轨交集' };
-            const sName = sNameMap[optimal.bestStrategy] || '极寒单轨';
-
-            aiResultMain.innerText = `${sName} · ${optimal.bestPeriod}期`;
+            aiResultMain.innerText = `${sNameMap[optimal.bestStrategy] || '极寒单轨'} · ${optimal.bestPeriod}期`;
             aiResultSub.innerText = `预估胜率 ${optimal.bestRate}%`;
             aiResult.classList.add('show');
 
             await sleep(1800);
             modal.classList.remove('show');
-
             return optimal;
         }
 
@@ -2680,13 +2685,9 @@
 
                 if (strategySel === 'auto') {
                     const optimal = await runAIWithModal();
-
                     document.getElementById('selStrategy').value = optimal.bestStrategy;
                     document.getElementById('selPeriod').value = optimal.bestPeriod.toString();
-
-                    if (SEQ.length === 0) {
-                        await loadData();
-                    }
+                    if (SEQ.length === 0) await loadData();
                     renderLatestResult();
                     renderDashboard(true);
                 } else {
@@ -2719,9 +2720,7 @@
                         await sleep(220);
                     }
 
-                    if (SEQ.length === 0) {
-                        await loadData();
-                    }
+                    if (SEQ.length === 0) await loadData();
                     await sleep(300);
                     modal.classList.remove('show');
 
@@ -2754,20 +2753,16 @@
             const periodStr = latest.period.toString();
 
             document.getElementById('latestPeriod').innerText = `第 ${periodStr} 期`;
-            let dateStr = latest.date ? latest.date.replace('T', ' ').substring(0, 16) : "--";
-            document.getElementById('latestDate').innerText = dateStr;
+            document.getElementById('latestDate').innerText = latest.date ? latest.date.replace('T', ' ').substring(0, 16) : "--";
 
             let flatNums = latest.flat || latest.codes || [];
-
             if (flatNums.length !== 6) {
                 const seedFn = xmur3(periodStr);
                 const rng = mulberry32(seedFn());
                 flatNums = [];
                 while(flatNums.length < 6) {
                     let r = Math.floor(rng() * 49) + 1;
-                    if (r !== specialNum && !flatNums.includes(r)) {
-                        flatNums.push(r);
-                    }
+                    if (r !== specialNum && !flatNums.includes(r)) flatNums.push(r);
                 }
                 flatNums.sort((a,b)=>a-b);
             }
@@ -2785,16 +2780,12 @@
         }
 
         function findOptimalParam() {
-            const count = parseInt(document.getElementById('selCount').value) || 1;
             const strategies = (isVIP || !currentIsEvenPeriod) ? ['miss', 'combo', 'intersect'] : ['miss'];
-
             const maxAvailable = SEQ.length - 10;
             let periods = [50, 100, 200, 300].filter(p => p <= maxAvailable);
             if (periods.length === 0) periods = [maxAvailable];
 
-            let bestRate = -1;
-            let bestStrategy = 'miss';
-            let bestPeriod = periods[0];
+            let bestRate = -1, bestStrategy = 'miss', bestPeriod = periods[0];
 
             for (let strat of strategies) {
                 for (let len of periods) {
@@ -2803,43 +2794,33 @@
                     const actualTestLen = SEQ.length - start;
                     if (actualTestLen <= 0) continue;
 
-                    let hits = 0;
-                    let histKN5 = [];
-
+                    let hits = 0, histKN5 = [];
                     for (let i = start; i < SEQ.length; i++) {
                         const past = SEQ.slice(0, i).map(x => x.num);
                         const real = SEQ[i].num;
-                        const pools = calcScores(past, strat, 5, histKN5, true);
-                        const kNums = pools.killNums;
+                        const kNums = calcScores(past, strat, 5, histKN5, true).killNums;
                         histKN5 = histKN5.concat(kNums).slice(-COOLDOWN_NUM);
                         if (!kNums.includes(real)) hits++;
                     }
 
                     const rate = (hits / actualTestLen) * 100;
-                    if (rate > bestRate + 0.01) {
-                        bestRate = rate;
-                        bestStrategy = strat;
-                        bestPeriod = len;
-                    } else if (Math.abs(rate - bestRate) <= 0.01 && len > bestPeriod) {
+                    if (rate > bestRate + 0.01 || (Math.abs(rate - bestRate) <= 0.01 && len > bestPeriod)) {
                         bestRate = rate;
                         bestStrategy = strat;
                         bestPeriod = len;
                     }
                 }
             }
-
             return { bestStrategy, bestPeriod, bestRate: bestRate.toFixed(1) };
         }
 
-        function renderDashboard(skipAutoToast) {
+        function renderDashboard() {
             if (SEQ.length === 0) return;
-
             comboSelected.clear();
 
             const lastPeriodStr = SEQ[SEQ.length - 1].period.toString();
             const nextPeriodNum = parseInt(lastPeriodStr.replace(/\D/g, '')) + 1;
             const isEvenPeriod = nextPeriodNum % 2 === 0;
-
             updateAccessUI(isEvenPeriod);
 
             let strategy = document.getElementById('selStrategy').value;
@@ -2856,14 +2837,11 @@
 
             let start = SEQ.length - testLen;
             if (start < 10) start = 10;
-
             const actualTestLen = SEQ.length - start;
 
             const statKeys = ['kz','kt','khead','khalf','ksum','kdoor','kseg','kwuxing','ktailsum','kheadparity','kn5','kn10'];
             const stats = {};
-            statKeys.forEach(k => {
-                stats[k] = { hits: 0, maxWin: 0, curWin: 0, curLoss: 0, maxLoss: 0, seq: [] };
-            });
+            statKeys.forEach(k => stats[k] = { hits: 0, maxWin: 0, curWin: 0, curLoss: 0, maxLoss: 0, seq: [] });
 
             let histKZ = [], histKT = [], histKHead = [], histKHalf = [], histKSum = [], histKDoor = [], histKSeg = [],
                 histKWuXing = [], histKTailSum = [], histKHeadParity = [], histKN5 = [], histKN10 = [];
@@ -2871,57 +2849,21 @@
             for (let i = start; i < SEQ.length; i++) {
                 const past = SEQ.slice(0, i).map(x => x.num);
                 const real = SEQ[i].num;
-                let pools = calcScores(past, strategy, count, [], true);
+                const pools = calcScores(past, strategy, count, [], true);
 
-                const kZ = pickKillWithCooldown(pools.sortedZ, count, histKZ);
-                histKZ = histKZ.concat(kZ).slice(-COOLDOWN_ZODIAC);
+                const kZ = pickKillWithCooldown(pools.sortedZ, count, histKZ); histKZ = histKZ.concat(kZ).slice(-COOLDOWN_ZODIAC);
+                const kT = pickKillWithCooldown(pools.sortedT, count, histKT); histKT = histKT.concat(kT).slice(-COOLDOWN_ZODIAC);
+                const kHeadRaw = pickKillWithCooldown(pools.sortedHead, count, histKHead); const kHead = kHeadRaw.map(h => h + "头"); histKHead = histKHead.concat(kHeadRaw).slice(-COOLDOWN_ZODIAC);
+                const kHalf = pickKillWithCooldown(pools.sortedHalf, count, histKHalf); histKHalf = histKHalf.concat(kHalf).slice(-COOLDOWN_ZODIAC);
+                const kSum = pickKillWithCooldown(pools.sortedSum, count, histKSum); histKSum = histKSum.concat(kSum).slice(-COOLDOWN_ZODIAC);
+                const kDoor = pickKillWithCooldown(pools.sortedDoor, count, histKDoor); histKDoor = histKDoor.concat(kDoor).slice(-COOLDOWN_ZODIAC);
+                const kSeg = pickKillWithCooldown(pools.sortedSeg, count, histKSeg); histKSeg = histKSeg.concat(kSeg).slice(-COOLDOWN_ZODIAC);
+                const kWuXing = pickKillWithCooldown(pools.sortedWuXing, count, histKWuXing); histKWuXing = histKWuXing.concat(kWuXing).slice(-COOLDOWN_ZODIAC);
+                const kTailSum = pickKillWithCooldown(pools.sortedTailSum, count, histKTailSum); histKTailSum = histKTailSum.concat(kTailSum).slice(-COOLDOWN_ZODIAC);
+                const kHeadParity = pickKillWithCooldown(pools.sortedHeadParity, count, histKHeadParity); histKHeadParity = histKHeadParity.concat(kHeadParity).slice(-COOLDOWN_ZODIAC);
 
-                const kT = pickKillWithCooldown(pools.sortedT, count, histKT);
-                histKT = histKT.concat(kT).slice(-COOLDOWN_ZODIAC);
-
-                const kHeadRaw = pickKillWithCooldown(pools.sortedHead, count, histKHead);
-                const kHead = kHeadRaw.map(h => h + "头");
-                histKHead = histKHead.concat(kHeadRaw).slice(-COOLDOWN_ZODIAC);
-
-                const kHalf = pickKillWithCooldown(pools.sortedHalf, count, histKHalf);
-                histKHalf = histKHalf.concat(kHalf).slice(-COOLDOWN_ZODIAC);
-
-                const kSum = pickKillWithCooldown(pools.sortedSum, count, histKSum);
-                histKSum = histKSum.concat(kSum).slice(-COOLDOWN_ZODIAC);
-
-                const kDoor = pickKillWithCooldown(pools.sortedDoor, count, histKDoor);
-                histKDoor = histKDoor.concat(kDoor).slice(-COOLDOWN_ZODIAC);
-
-                const kSeg = pickKillWithCooldown(pools.sortedSeg, count, histKSeg);
-                histKSeg = histKSeg.concat(kSeg).slice(-COOLDOWN_ZODIAC);
-
-                const kWuXing = pickKillWithCooldown(pools.sortedWuXing, count, histKWuXing);
-                histKWuXing = histKWuXing.concat(kWuXing).slice(-COOLDOWN_ZODIAC);
-
-                const kTailSum = pickKillWithCooldown(pools.sortedTailSum, count, histKTailSum);
-                histKTailSum = histKTailSum.concat(kTailSum).slice(-COOLDOWN_ZODIAC);
-
-                const kHeadParity = pickKillWithCooldown(pools.sortedHeadParity, count, histKHeadParity);
-                histKHeadParity = histKHeadParity.concat(kHeadParity).slice(-COOLDOWN_ZODIAC);
-
-                const pools5 = calcScores(past, strategy, 5, histKN5, true);
-                const kNums5 = pools5.killNums;
-                histKN5 = histKN5.concat(kNums5).slice(-COOLDOWN_NUM);
-
-                const pools10 = calcScores(past, strategy, 10, histKN10, true);
-                const kNums10 = pools10.killNums;
-                histKN10 = histKN10.concat(kNums10).slice(-COOLDOWN_NUM);
-
-                const realZ = getZodiac(real);
-                const realT = real % 10;
-                const realHead = getHead(real);
-                const realHalf = getHalfWave(real);
-                const realSum = getSumGroupReal(real);
-                const realDoor = getDoorGroup(real);
-                const realSeg = getSegGroup(real);
-                const realWuXing = getWuXing(real);
-                const realTailSum = getTailSum(real);
-                const realHeadParity = getHeadParity(real);
+                const kNums5 = calcScores(past, strategy, 5, histKN5, true).killNums; histKN5 = histKN5.concat(kNums5).slice(-COOLDOWN_NUM);
+                const kNums10 = calcScores(past, strategy, 10, histKN10, true).killNums; histKN10 = histKN10.concat(kNums10).slice(-COOLDOWN_NUM);
 
                 const updateStat = (key, isHit) => {
                     stats[key].seq.push(isHit ? 1 : 0);
@@ -2937,18 +2879,18 @@
                     }
                 };
 
-                updateStat('kz', (!kZ.includes(realZ)));
-                updateStat('kt', (!kT.includes(realT)));
-                updateStat('khead', (!kHead.includes(realHead)));
-                updateStat('khalf', (!kHalf.includes(realHalf)));
-                updateStat('ksum', (!kSum.includes(realSum)));
-                updateStat('kdoor', (!kDoor.includes(realDoor)));
-                updateStat('kseg', (!kSeg.includes(realSeg)));
-                updateStat('kwuxing', (!kWuXing.includes(realWuXing)));
-                updateStat('ktailsum', (!kTailSum.includes(realTailSum)));
-                updateStat('kheadparity', (!kHeadParity.includes(realHeadParity)));
-                updateStat('kn5', (!kNums5.includes(real)));
-                updateStat('kn10', (!kNums10.includes(real)));
+                updateStat('kz', !kZ.includes(getZodiac(real)));
+                updateStat('kt', !kT.includes(real % 10));
+                updateStat('khead', !kHead.includes(getHead(real)));
+                updateStat('khalf', !kHalf.includes(getHalfWave(real)));
+                updateStat('ksum', !kSum.includes(getSumGroupReal(real)));
+                updateStat('kdoor', !kDoor.includes(getDoorGroup(real)));
+                updateStat('kseg', !kSeg.includes(getSegGroup(real)));
+                updateStat('kwuxing', !kWuXing.includes(getWuXing(real)));
+                updateStat('ktailsum', !kTailSum.includes(getTailSum(real)));
+                updateStat('kheadparity', !kHeadParity.includes(getHeadParity(real)));
+                updateStat('kn5', !kNums5.includes(real));
+                updateStat('kn10', !kNums10.includes(real));
             }
 
             const currentPast = SEQ.map(x => x.num);
@@ -2959,14 +2901,12 @@
             const nextKHeadRaw = pickKillWithCooldown(nextPools.sortedHead, count, histKHead);
             const nextKHead = nextKHeadRaw.map(h => h + "头");
             const nextKHalf = pickKillWithCooldown(nextPools.sortedHalf, count, histKHalf);
-
             const nextKSum = pickKillWithCooldown(nextPools.sortedSum, count, histKSum);
             const nextKDoor = pickKillWithCooldown(nextPools.sortedDoor, count, histKDoor);
             const nextKSeg = pickKillWithCooldown(nextPools.sortedSeg, count, histKSeg);
             const nextKWuXing = pickKillWithCooldown(nextPools.sortedWuXing, count, histKWuXing);
             const nextKTailSum = pickKillWithCooldown(nextPools.sortedTailSum, count, histKTailSum);
             const nextKHeadParity = pickKillWithCooldown(nextPools.sortedHeadParity, count, histKHeadParity);
-
             const nextKN5 = calcScores(currentPast, strategy, 5, histKN5, false).killNums;
             const nextKN10 = calcScores(currentPast, strategy, 10, histKN10, false).killNums;
 
@@ -2988,64 +2928,44 @@
             ];
 
             renderList.sort((a, b) => parseFloat(getRate(b.stats.hits)) - parseFloat(getRate(a.stats.hits)));
-
-            renderList.forEach(item => {
-                item.numSet = getNumbersForItem(item.title, item.val);
-            });
+            renderList.forEach(item => item.numSet = getNumbersForItem(item.title, item.val));
 
             currentRenderList = renderList;
             currentTestLen = actualTestLen;
 
-            const primary = renderList[0];
             const locked = isEvenPeriod && !isVIP;
             isComboLocked = locked;
 
-            let sName = strategy === 'intersect' ? '三轨交集' : (strategy === 'combo' ? '双轨共振' : '极寒单轨');
-            let strategyName = `${sName} ${testLen}期`;
-
+            const sName = strategy === 'intersect' ? '三轨交集' : (strategy === 'combo' ? '双轨共振' : '极寒单轨');
             currentReportData = {
                 period: nextPeriodNum,
                 testLen: actualTestLen,
-                count: count,
-                primary: primary,
+                count,
+                primary: renderList[0],
                 list: renderList,
-                locked: locked,
-                strategyName: strategyName,
-                sName: sName,
+                locked,
+                strategyName: `${sName} ${testLen}期`,
+                sName,
                 isAuto: false,
-                strategy: strategy,
+                strategy,
                 paramLen: testLen
             };
 
             const overlay = document.getElementById('vipOverlay');
             const killList = document.getElementById('killList');
+            killList.classList.toggle('vip-blur', locked);
+            overlay.classList.toggle('show', locked);
 
-            if (locked) {
-                killList.classList.add('vip-blur');
-                overlay.classList.add('show');
-            } else {
-                killList.classList.remove('vip-blur');
-                overlay.classList.remove('show');
-            }
-
-            let html = '';
-            renderList.forEach((item, idx) => {
+            killList.innerHTML = renderList.map((item, idx) => {
                 const rate = parseFloat(getRate(item.stats.hits));
-                let levelClass = '';
-                if (rate >= 92) levelClass = 'core';
-                else if (rate < 80) levelClass = 'low';
-
+                const levelClass = rate >= 92 ? 'core' : (rate < 80 ? 'low' : '');
                 const valStr = item.val.join(', ');
-                let countLabel = `杀${count}`;
-                if(item.isF5) countLabel = "杀5码";
-                if(item.isF10) countLabel = "杀10码";
-
-                let rateColor = rate >= 90 ? 'var(--neon)' : (rate >= 80 ? 'var(--amber)' : 'var(--red)');
-                let badge = (item.isInt && strategy === 'intersect') ? '<span class="intersect-badge">三轨交集</span>' : '';
-
+                const countLabel = item.isF5 ? "杀5码" : (item.isF10 ? "杀10码" : `杀${count}`);
+                const rateColor = rate >= 90 ? 'var(--neon)' : (rate >= 80 ? 'var(--amber)' : 'var(--red)');
+                const badge = (item.isInt && strategy === 'intersect') ? '<span class="intersect-badge">三轨交集</span>' : '';
                 const smallTextClass = item.val.length >= 4 ? 'small-text' : '';
 
-                html += `
+                return `
                 <div class="kill-item ${levelClass}" data-idx="${idx}">
                     <label class="kill-checkbox" onclick="event.stopPropagation()">
                         <input type="checkbox" class="kill-checkbox-input" data-idx="${idx}" onchange="onComboCheckChange()">
@@ -3067,11 +2987,8 @@
                         </div>
                     </div>
                     <div class="kill-value ${smallTextClass}">${valStr}</div>
-                </div>
-                `;
-            });
-
-            killList.innerHTML = html;
+                </div>`;
+            }).join('');
 
             renderConclusionCards();
             renderComboRecommendation();
@@ -3080,9 +2997,7 @@
             if (locked && !vipPromptShown) {
                 vipPromptShown = true;
                 setTimeout(() => {
-                    if (!isVIP && currentReportData && currentReportData.locked) {
-                        openVIP();
-                    }
+                    if (!isVIP && currentReportData && currentReportData.locked) openVIP();
                 }, 1000);
             }
         }
