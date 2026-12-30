@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>猎码者AI六助 v3.1</title>
+<title>猎码者· AI 杀号组合策略 v3.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -967,6 +967,147 @@
     .btn-unlock:hover { box-shadow: 0 0 28px rgba(255,107,53,0.7); transform: translateY(-1px); }
     .btn-unlock:disabled { opacity: 0.5; cursor: wait; }
 
+    /* ===== 新增：升级 VIP 介绍页 ===== */
+    .vip-page { padding: 16px; }
+    .vip-hero {
+        position: relative;
+        padding: 22px 18px;
+        border-radius: 18px;
+        background:
+            radial-gradient(circle at 90% 10%, rgba(255,107,53,0.22), transparent 55%),
+            radial-gradient(circle at 10% 90%, rgba(252,211,77,0.12), transparent 50%),
+            linear-gradient(135deg, rgba(24,18,38,0.95), rgba(8,10,20,0.98));
+        border: 1px solid rgba(255,107,53,0.4);
+        box-shadow: 0 0 30px -10px rgba(255,107,53,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+        text-align: center;
+        margin-bottom: 14px;
+        overflow: hidden;
+    }
+    .vip-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 900;
+        font-family: var(--mono);
+        color: var(--amber);
+        background: rgba(252,211,77,0.12);
+        border: 1px solid rgba(252,211,77,0.35);
+        padding: 3px 10px;
+        border-radius: 999px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+    .vip-hero-title {
+        font-size: 20px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 8px;
+        text-shadow: 0 0 14px rgba(255,107,53,0.5);
+        letter-spacing: 0.5px;
+    }
+    .vip-hero-sub {
+        font-size: 11px;
+        color: var(--text-2);
+        font-family: var(--mono);
+        line-height: 1.7;
+    }
+    .vip-benefit-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 14px;
+    }
+    .vip-benefit-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 13px 14px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+    }
+    .vip-b-icon {
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        background: rgba(255,107,53,0.12);
+        border: 1px solid rgba(255,107,53,0.3);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+    .vip-b-body { flex: 1; min-width: 0; }
+    .vip-b-title {
+        font-size: 13px; font-weight: 800; color: var(--text);
+        margin-bottom: 3px;
+    }
+    .vip-b-desc {
+        font-size: 11px; color: var(--text-2);
+        line-height: 1.5; font-family: var(--mono);
+    }
+    .vip-tg-card {
+        background:
+            radial-gradient(circle at 100% 0%, rgba(0,229,255,0.12), transparent 55%),
+            rgba(12,22,42,0.9);
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        padding: 18px 16px;
+        text-align: center;
+        margin-bottom: 12px;
+        box-shadow: 0 0 24px -10px rgba(0,229,255,0.35);
+    }
+    .vip-tg-label {
+        font-size: 11px; color: var(--text-2);
+        font-family: var(--mono);
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+    }
+    .vip-tg-id {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--cyan);
+        padding: 8px 18px;
+        background: rgba(0,229,255,0.08);
+        border: 1px dashed var(--line-strong);
+        border-radius: 10px;
+        margin-bottom: 14px;
+        text-shadow: 0 0 12px rgba(0,229,255,0.5);
+        letter-spacing: 1px;
+        user-select: text;
+    }
+    .vip-tg-actions {
+        display: flex;
+        gap: 8px;
+    }
+    .btn-tg-link {
+        flex: 1.3;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        padding: 12px;
+        background: linear-gradient(135deg, #2AABEE, #229ED9);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 11px;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 0 18px rgba(42,171,238,0.4);
+        transition: all 0.2s;
+    }
+    .btn-tg-link:hover { transform: translateY(-1px); box-shadow: 0 0 24px rgba(42,171,238,0.6); }
+    .btn-tg-copy {
+        flex: 1;
+        padding: 12px;
+        background: rgba(0,229,255,0.08);
+        border: 1px solid var(--line-strong);
+        color: var(--cyan);
+        border-radius: 11px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s;
+    }
+    .btn-tg-copy:hover { background: rgba(0,229,255,0.16); }
+
     /* ===== 我的页 ===== */
     .me-page { padding: 16px; }
     .me-card {
@@ -1061,6 +1202,11 @@
         background: var(--cyan);
         border-radius: 2px;
         box-shadow: 0 0 10px var(--cyan);
+    }
+    .nav-item.nav-vip.active { color: var(--amber); }
+    .nav-item.nav-vip.active::before {
+        background: var(--amber);
+        box-shadow: 0 0 10px var(--amber);
     }
     .nav-item:active .nav-icon { transform: scale(0.9); }
 
@@ -1310,7 +1456,7 @@
                     <polygon points="12,2 22,8 22,16 12,22 2,16 2,8"/>
                     <circle cx="12" cy="12" r="3" fill="currentColor"/>
                 </svg>
-                <span class="main-name">猎码者AI六助</span>
+                <span class="main-name">猎码者AI六合助手</span>
                 <span class="sub-name">AI v3.1</span>
             </div>
             <div class="status-indicator">LIVE</div>
@@ -1405,7 +1551,7 @@
                     <div class="conc-detail" id="concDetail"></div>
                 </div>
                 <div class="conc-footer">
-                    <span class="conc-watermark">📢猎码者AI 演算统计</span>
+                    <span class="conc-watermark">📢 鹰眼通 AI 演算统计</span>
                     <span id="concPeriod">第 -- 期</span>
                 </div>
             </div>
@@ -1416,7 +1562,7 @@
         <!-- ===== Tab 2: 明细 ===== -->
         <div class="tab-page" id="tab-detail">
             <div class="detail-section">
-                <div class="section-title">全部 12 项杀号策略</div>
+                <div class="section-title">全部 12 项杀号组合包策略</div>
                 <div class="kill-list" id="killList"></div>
             </div>
             <div class="vip-overlay" id="vipOverlay">
@@ -1451,7 +1597,69 @@
             </div>
         </div>
 
-        <!-- ===== Tab 4: 我的 ===== -->
+        <!-- ===== Tab 4: 升级 VIP 介绍页（新增） ===== -->
+        <div class="tab-page" id="tab-vip">
+            <div class="vip-page">
+                <div class="vip-hero">
+                    <div class="vip-badge">VIP PRIVILEGE</div>
+                    <div class="vip-hero-title">👑 升级 鹰眼通 VIP 会员</div>
+                    <div class="vip-hero-sub">
+                        单数期全部功能免费体验<br>
+                        开通 VIP 解锁双数期核心加密数据与全套高阶策略
+                    </div>
+                </div>
+
+                <div class="section-title">VIP 专属核心权益</div>
+                <div class="vip-benefit-list">
+                    <div class="vip-benefit-item">
+                        <div class="vip-b-icon">🔓</div>
+                        <div class="vip-b-body">
+                            <div class="vip-b-title">双数期核心数据全解锁</div>
+                            <div class="vip-b-desc">解除偶数期模糊与加密限制，实时查看全部高危剥离结果与历史回测条。</div>
+                        </div>
+                    </div>
+                    <div class="vip-benefit-item">
+                        <div class="vip-b-icon">🤖</div>
+                        <div class="vip-b-body">
+                            <div class="vip-b-title">AI 智能网格寻优模型</div>
+                            <div class="vip-b-desc">并发回测极寒单轨、双轨共振、三轨交集三大矩阵，自动锁定当前最高胜率周期。</div>
+                        </div>
+                    </div>
+                    <div class="vip-benefit-item">
+                        <div class="vip-b-icon">📊</div>
+                        <div class="vip-b-body">
+                            <div class="vip-b-title">全部 12 项杀号组合策略</div>
+                            <div class="vip-b-desc">涵盖杀肖、杀头、杀尾、半波、合数、门数、段位、合尾、五行、五码与十码全明细。</div>
+                        </div>
+                    </div>
+                    <div class="vip-benefit-item">
+                        <div class="vip-b-icon">🧩</div>
+                        <div class="vip-b-body">
+                            <div class="vip-b-title">交叉过滤与 Top8 智能推荐</div>
+                            <div class="vip-b-desc">不限期号自由勾选杀项交叉去重，一键生成纯号码并支持复制分享报告。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">联系客服开通 VIP</div>
+                <div class="vip-tg-card">
+                    <div class="vip-tg-label">官方唯一 Telegram 客服号（点击复制或直连）</div>
+                    <div class="vip-tg-id" id="vipTgText">@neyetone</div>
+                    <div class="vip-tg-actions">
+                        <a class="btn-tg-link" href="https://t.me/neyetone" target="_blank" rel="noopener noreferrer">✈️ 联系 Telegram 客服</a>
+                        <button class="btn-tg-copy" onclick="copyTgId()">📋 复制 TG 号</button>
+                    </div>
+                    <div style="font-size:10px;color:var(--dim);margin-top:12px;line-height:1.6;font-family:var(--mono);">
+                        添加客服后发送「开通VIP」获取专属卡密<br>
+                        支持快速验证，开通即刻解锁全部权益
+                    </div>
+                </div>
+
+                <button class="btn-unlock" style="width:100%;padding:12px;font-size:13px;" onclick="openVIP()">已有卡密？立即输入解锁</button>
+            </div>
+        </div>
+
+        <!-- ===== Tab 5: 我的 ===== -->
         <div class="tab-page" id="tab-me">
             <div class="me-page">
                 <div class="section-title">账户与权限</div>
@@ -1504,6 +1712,10 @@
             <span class="nav-icon">🧩</span>
             <span class="nav-label">组合</span>
         </div>
+        <div class="nav-item nav-vip" data-tab="vip" onclick="switchTab('vip')">
+            <span class="nav-icon">👑</span>
+            <span class="nav-label">VIP</span>
+        </div>
         <div class="nav-item" data-tab="me" onclick="switchTab('me')">
             <span class="nav-icon">👤</span>
             <span class="nav-label">我的</span>
@@ -1526,6 +1738,15 @@
     </div>
 
     <script>
+        // ============================================================
+        //  客服 TG 号配置（如需更换，直接修改此处即可）
+        // ============================================================
+        const TG_USERNAME = '@neyetone';
+
+        function copyTgId() {
+            copyToClipboard(TG_USERNAME, '✅ 客服 TG 号已复制：' + TG_USERNAME);
+        }
+
         // ============================================================
         //  VIP 配置
         // ============================================================
@@ -2177,7 +2398,7 @@
             resultEl.innerHTML = `
                 <div class="combo-summary">
                     <div>已杀组合：<b>${state.names.join(' + ')}</b></div>
-                    <div>估算组合胜率：<span class="hit-rate">${state.ratePct}%</span> &nbsp;·&nbsp; 剩余纯号码：<b>${state.remaining.length}</b> 个</div>
+                    <div></span> &nbsp;·&nbsp; 剩余纯号码：<b>${state.remaining.length}</b> 个</div>
                 </div>
                 <div class="result-balls">${ballsHtml || '<span style="color:var(--red);font-weight:800;font-size:11px;font-family:var(--mono);">⚠️ 全部杀光，请减少勾选</span>'}</div>
                 ${state.remaining.length ? '<button class="combo-copy-btn" onclick="copyComboResult()">📋 一键复制该结果</button>' : ''}
@@ -2371,9 +2592,6 @@
                     `${balls || '无'}\n`;
             }
 
-            const primary = d.primary;
-            const primaryRate = ((primary.stats.hits / d.testLen) * 100).toFixed(1);
-
             text =
                 `━━━━━━━━━━━━━━━━━━\n` +
                 `鹰眼通 AI 演算报告\n` +
@@ -2386,7 +2604,7 @@
                 comboText +
                 `\n━━━━━━━━━━━━━━━━━━\n` +
                 `数据基于历史概率统计，仅供研究参考。\n` +
-                `TG：@neyetone`;
+                `TG：${TG_USERNAME}`;
 
             copyToClipboard(text, '✅ 完整报告已复制');
         }
@@ -2419,7 +2637,6 @@
                 { text: "> [LOCK] AI 已锁定最高胜率组合.", type: "log-success" }
             ];
 
-            // 逐条打日志，同时真实计算
             let optimal = null;
             const calcPromise = (async () => {
                 await sleep(600);
@@ -2462,20 +2679,17 @@
                 const strategySel = document.getElementById('selStrategy').value;
 
                 if (strategySel === 'auto') {
-                    // AI 寻优：走带弹窗的跑数
                     const optimal = await runAIWithModal();
 
                     document.getElementById('selStrategy').value = optimal.bestStrategy;
                     document.getElementById('selPeriod').value = optimal.bestPeriod.toString();
 
-                    // 确保数据已加载
                     if (SEQ.length === 0) {
                         await loadData();
                     }
                     renderLatestResult();
                     renderDashboard(true);
                 } else {
-                    // 普通策略：走 calcModal
                     const modal = document.getElementById('calcModal');
                     const progressBar = document.getElementById('progressBar');
                     const logsContainer = document.getElementById('calcLogs');
@@ -2632,7 +2846,6 @@
             let testLen = parseInt(document.getElementById('selPeriod').value);
             const count = parseInt(document.getElementById('selCount').value) || 1;
 
-            // 若策略仍是 auto（首次加载），静默寻优
             if (strategy === 'auto') {
                 const optimal = findOptimalParam();
                 document.getElementById('selStrategy').value = optimal.bestStrategy;
@@ -2759,7 +2972,6 @@
 
             const getRate = (hits) => ((hits / actualTestLen) * 100).toFixed(1);
 
-            // ===== 策略命名重构 =====
             let renderList = [
                 { title: "杀肖策略", val: nextKZ, stats: stats.kz, isF5: false, isF10: false, isInt: false },
                 { title: "杀头策略", val: nextKHead, stats: stats.khead, isF5: false, isF10: false, isInt: false },
@@ -2805,7 +3017,6 @@
                 paramLen: testLen
             };
 
-            const detailList = document.getElementById('detailList');
             const overlay = document.getElementById('vipOverlay');
             const killList = document.getElementById('killList');
 
@@ -2891,7 +3102,6 @@
             initVIPUI();
             initCardCountPills();
 
-            // 首次加载：静默拉数据 + 渲染（不弹窗）
             try {
                 await loadData();
                 renderLatestResult();
