@@ -463,6 +463,7 @@
     .me-row .k { color: var(--text-2); font-family: var(--mono); }
     .me-row .v { font-weight: 800; font-family: var(--mono); }
     .me-row .v.ok { color: var(--neon); }
+    .me-row .v.pro { color: var(--amber); }
     .me-row .v.no { color: var(--red); }
     .me-actions { display: flex; gap: 8px; margin-top: 10px; }
     .footer-disclaimer { font-size: 10px; color: var(--dim); text-align: center; padding: 6px 24px 20px; line-height: 1.7; font-family: var(--mono); }
@@ -509,8 +510,8 @@
                     <polygon points="12,2 22,8 22,16 12,22 2,16 2,8"/>
                     <circle cx="12" cy="12" r="3" fill="currentColor"/>
                 </svg>
-                <span class="main-name">鹰眼通</span>
-                <span class="sub-name">AI v3.1</span>
+                <span class="main-name">猎码者</span>
+                <span class="sub-name">AI 六合助手v3.5</span>
             </div>
             <div class="status-indicator">LIVE</div>
         </div>
@@ -530,7 +531,7 @@
                     <div class="config-pill">
                         <span class="lock-tag" id="lockStrategy" onclick="openVIP()">🔒</span>
                         <select class="config-select" id="selStrategy">
-                            <option value="auto">🤖 AI 智能寻优</option>
+                            <option value="auto">👑 AI 智能寻优 (PRO)</option>
                             <option value="miss" selected>极寒单轨</option>
                             <option value="combo">双轨共振</option>
                             <option value="intersect">三轨交集</option>
@@ -627,12 +628,12 @@
         <div class="tab-page" id="tab-detail">
             <div class="detail-section" id="detailLockContent">
                 <div id="detailCardsBody">
-                    <div class="section-title" id="detailTitle">全部 12 项杀号组合包策略</div>
+                    <div class="section-title" id="detailTitle">全部 12 项杀号模型组合包策略</div>
                     <div class="kill-list" id="killList"></div>
                 </div>
                 <div class="cards-lock-overlay" id="detailLoginOverlay">
                     <div class="vip-title">🔐 明细内容已锁定</div>
-                    <div class="vip-desc">需注册登录后查看 12 项杀号组合包明细。</div>
+                    <div class="vip-desc">需注册登录后查看 12 项杀号模型组合包明细。</div>
                     <div class="lock-actions">
                         <button class="btn-unlock" onclick="openAuthModal('login')">立即登录</button>
                         <button class="btn-go-vip" onclick="openAuthModal('register')">免费注册</button>
@@ -641,7 +642,7 @@
             </div>
             <div class="tab-lock-overlay" id="vipOverlay">
                 <div class="vip-title">🔒 双数期明细已隐藏</div>
-                <div class="vip-desc">本期为双数期，12 项杀号策略与回测明细已全部加密，开通 VIP 后查看。</div>
+                <div class="vip-desc">本期为双数期，12 项杀号模型策略与回测明细已全部加密，开通 VIP 后查看。</div>
                 <div class="lock-actions">
                     <button class="btn-unlock" onclick="openVIP('双数期全部功能仅限 VIP 查看使用。')">核销卡密</button>
                     <button class="btn-go-vip" onclick="switchTab('vip')">查看套餐</button>
@@ -667,10 +668,10 @@
                 <div class="combo-rec-list" id="comboRecommendList"></div>
             </div>
             <div class="tab-lock-overlay" id="comboVipOverlay">
-                <div class="vip-title">🔒 VIP 专属组合过滤</div>
-                <div class="vip-desc" id="comboLockDesc">单期免费用户已禁用组合过滤，请升级 VIP 后使用。</div>
+                <div class="vip-title">👑 专业版 VIP 专属组合过滤</div>
+                <div class="vip-desc" id="comboLockDesc">组合过滤仅限专业版（pro）卡密使用，当前为免费或标准版。</div>
                 <div class="lock-actions">
-                    <button class="btn-unlock" onclick="openVIP('解锁组合交叉过滤需升级 VIP。')">核销卡密</button>
+                    <button class="btn-unlock" onclick="openVIP('组合过滤仅限专业版（pro）卡密使用。')">核销卡密</button>
                     <button class="btn-go-vip" onclick="switchTab('vip')">查看套餐</button>
                 </div>
             </div>
@@ -684,11 +685,11 @@
                     <div class="tier-head"><div class="tier-icon">🔥</div><div><div class="tier-name">标准版</div><div class="tier-sub">12 项策略 + 胜率 + 回测</div></div></div>
                     <div class="tier-price-row"><span class="tier-price">288</span><span class="tier-unit">/ 月</span><span class="tier-note-pill">季卡 588（约 196/月）</span></div>
                     <ul class="tier-features">
-                        <li><span class="feat-ok">✓</span> 12 项杀号策略全含</li>
+                        <li><span class="feat-ok">✓</span> 12 项杀号模型策略全含</li>
                         <li><span class="feat-ok">✓</span> 胜率 + 命中 + 连对统计</li>
                         <li><span class="feat-ok">✓</span> 历史回测明细</li>
-                        <li><span class="feat-ok">✓</span> 一键复制 + 分享卡</li>
-                        <li class="off"><span class="feat-no">✕</span> AI 寻优 + 组合过滤</li>
+                        <li><span class="feat-ok">✓</span> 一键复制报告</li>
+                        <li class="off"><span class="feat-no">✕</span> AI 寻优 + 组合过滤（PRO）</li>
                     </ul>
                     <div class="tier-metrics"><span>👥 <b>35,801</b> 人使用</span><span class="hit-tag">最近 1 期命中 1/1</span></div>
                     <button class="tier-cta std-btn" onclick="contactVipPlan('标准版（月卡 288 / 季卡 588）')">▶ 联系客服开通标准版</button>
@@ -696,15 +697,14 @@
 
                 <div class="tier-card pro">
                     <div class="tier-ribbon">VIP</div>
-                    <div class="tier-head"><div class="tier-icon">👑</div><div><div class="tier-name">专业版 VIP</div><div class="tier-sub">标准版 + AI + 组合 + 多周期</div></div></div>
+                    <div class="tier-head"><div class="tier-icon">👑</div><div><div class="tier-name">专业版 VIP</div><div class="tier-sub">标准版 + AI 寻优+ 组合 + 多周期</div></div></div>
                     <div class="tier-price-row"><span class="tier-price">1288</span><span class="tier-unit">/ 年</span><span class="tier-strike">原价 3456</span><span class="tier-note-pill">折合约 107/月</span></div>
                     <ul class="tier-features">
                         <li><span class="feat-ok">✓</span> 标准版全部功能</li>
                         <li><span class="feat-ok">✓</span> AI 智能寻优</li>
                         <li><span class="feat-ok">✓</span> 组合过滤（自由勾选）</li>
                         <li><span class="feat-ok">✓</span> 多周期回测 30~300 期</li>
-                        <li><span class="feat-ok">✓</span> 自定义杀数 1~10</li>
-                        <li><span class="feat-ok">✓</span> 双数期加密全解锁</li>
+                        <li><span class="feat-ok">✓</span> 自定义杀数 1~10</li>                  
                     </ul>
                     <div class="tier-metrics"><span>👥 <b>21,455</b> 人使用</span><span class="hit-tag">最近 5 期命中 5/5</span></div>
                     <button class="tier-cta pro-btn" onclick="contactVipPlan('专业版 VIP（年卡 1288）')">▶ 联系客服开通专业版 VIP</button>
@@ -735,7 +735,7 @@
                     <div class="me-row"><span class="k">到期时间</span><span class="v" id="meVipExpire">--</span></div>
                     <div class="me-row"><span class="k">免费单期规则</span><span class="v" style="color:var(--text-2);font-size:11px;">前 5 项 · 最多 5 张卡</span></div>
                     <div class="me-row"><span class="k">双数期规则</span><span class="v" style="color:var(--text-2);font-size:11px;">全屏隐藏 · VIP 解锁</span></div>
-                    <div class="me-row"><span class="k">组合过滤 / AI</span><span class="v no" id="meComboStatus">已禁用</span></div>
+                    <div class="me-row"><span class="k">组合过滤 / AI</span><span class="v no" id="meComboStatus">已禁用（需 PRO）</span></div>
                     <div class="me-actions">
                         <button class="btn-secondary" style="flex:1;" id="meAuthBtn" onclick="handleMeAuthClick()">登录 / 注册</button>
                         <button class="btn-secondary" style="flex:1;" onclick="openVIP()">核销卡密</button>
@@ -747,7 +747,7 @@
                     <button class="btn-unlock" style="width:100%;padding:12px;font-size:13px;" id="vipVerifyBtn" onclick="verifyCard()">立即验证并解锁</button>
                 </div>
                 <div class="footer-disclaimer">
-                    <div class="footer-meta"><span>MATRIX v3.1.0</span><span>·</span><span>EAGLE AUTH</span></div>
+                    <div class="footer-meta"><span>MATRIX v3.5.0</span><span>·</span><span>EAGLE AUTH</span></div>
                     ⚠️ 免责声明：以上资料预测仅供参考及研究用途，不构成任何实质性建议。
                 </div>
             </div>
@@ -805,10 +805,20 @@
         const segMap={"1段":[1,2,3,4,5,6,7],"2段":[8,9,10,11,12,13,14],"3段":[15,16,17,18,19,20,21],"4段":[22,23,24,25,26,27,28],"5段":[29,30,31,32,33,34,35],"6段":[36,37,38,39,40,41,42],"7段":[43,44,45,46,47,48,49]};
         const wuXingMap={"金":[4,5,12,13,26,27,34,35,42,43],"木":[8,9,16,17,24,25,38,39,46,47],"水":[1,14,15,22,23,30,31,44,45],"火":[2,3,10,11,18,19,32,33,40,41,48,49],"土":[6,7,20,21,28,29,36,37]};
 
-        let SEQ = [], isVIP = false, currentUser = null, vipExpireText = '--', authMode = 'login';
+        let SEQ = [], isVIP = false, vipPlan = 'none', currentUser = null, vipExpireText = '--', authMode = 'login';
         let currentReportData = null, currentIsEvenPeriod = false, lastValidStrategy = 'miss';
         let currentRenderList = [], currentTestLen = 1, comboSelected = new Set();
         const COOLDOWN_NUM = 8;
+
+        function isProVIP() {
+            return Boolean(isVIP && vipPlan === 'pro');
+        }
+
+        function normalizePlan(raw) {
+            const p = String(raw || '').toLowerCase().trim();
+            if (p === 'pro' || p === 'professional' || p === 'vip_pro' || p === '年卡') return 'pro';
+            return 'standard';
+        }
 
         function getDeviceId() {
             let id = localStorage.getItem(DEVICE_KEY);
@@ -827,7 +837,15 @@
             };
         }
 
+        function clearVipStorage() {
+            localStorage.removeItem(VIP_STORAGE_KEY);
+            isVIP = false;
+            vipPlan = 'none';
+            vipExpireText = '--';
+        }
+
         function loadCurrentUser() {
+            currentUser = null;
             try {
                 const raw = localStorage.getItem(CURRENT_USER_KEY);
                 if (raw) {
@@ -836,17 +854,25 @@
                 }
             } catch (e) { localStorage.removeItem(CURRENT_USER_KEY); }
         }
+
         function loadVipState() {
-            isVIP = false; vipExpireText = '--';
+            isVIP = false; vipPlan = 'none'; vipExpireText = '--';
+            if (!currentUser || !currentUser.username) return;
             try {
                 const raw = localStorage.getItem(VIP_STORAGE_KEY);
                 if (!raw) return;
                 const obj = JSON.parse(raw);
+                // 严格校验账号归属，防止跨号残留
+                if (!obj.username || obj.username !== currentUser.username) {
+                    localStorage.removeItem(VIP_STORAGE_KEY);
+                    return;
+                }
                 if (obj.expire) {
                     const t = new Date(obj.expire).getTime();
                     if (!isNaN(t) && t < Date.now()) { localStorage.removeItem(VIP_STORAGE_KEY); return; }
                 }
                 isVIP = true;
+                vipPlan = normalizePlan(obj.plan ?? obj.tier ?? obj.level);
                 vipExpireText = obj.expire ? (typeof obj.expire === 'number' ? new Date(obj.expire).toLocaleString('zh-CN') : String(obj.expire)) : '已激活';
             } catch (e) { localStorage.removeItem(VIP_STORAGE_KEY); }
         }
@@ -869,7 +895,7 @@
         }
         function copyTgId() { copyToClipboard(TG_USERNAME, '✅ 客服 TG 号已复制：' + TG_USERNAME); }
         function contactVipPlan(planLabel) {
-            copyToClipboard(`你好，我想开通鹰眼通 ${planLabel}，请发卡密与付款方式。`, `✅ 已复制咨询话术，请向 ${TG_USERNAME} 发送`);
+            copyToClipboard(`你好，我想开通猎码者 ${planLabel}，请发卡密与付款方式。`, `✅ 已复制咨询话术，请向 ${TG_USERNAME} 发送`);
             setTimeout(() => window.open(TG_URL, '_blank', 'noopener,noreferrer'), 350);
         }
 
@@ -908,8 +934,12 @@
                     showToast('❌ ' + (data.message || data.msg || '操作失败'), 'error');
                     return;
                 }
+                // 切换/注册账号前先清空旧 VIP 状态，再按当前账号读取
+                clearVipStorage();
                 currentUser = { username, token: data.token || data.access_token || '' };
                 localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
+                loadVipState();
+                comboSelected.clear();
                 closeAuthModal();
                 refreshMePage();
                 applyLocks();
@@ -924,12 +954,16 @@
 
         function handleMeAuthClick() {
             if (currentUser) {
+                clearVipStorage();
                 currentUser = null;
                 localStorage.removeItem(CURRENT_USER_KEY);
+                comboSelected.clear();
+                const sel = document.getElementById('selStrategy');
+                if (sel.value === 'auto') { sel.value = 'miss'; lastValidStrategy = 'miss'; }
                 refreshMePage();
                 applyLocks();
                 renderDashboard();
-                showToast('✅ 已退出登录', 'success');
+                showToast('✅ 已退出登录并清理 VIP 缓存', 'success');
             } else {
                 openAuthModal('login');
             }
@@ -954,13 +988,18 @@
             const vipExpire = document.getElementById('meVipExpire');
             const comboStatus = document.getElementById('meComboStatus');
             if (isVIP) {
-                vipStatus.textContent = '已解锁'; vipStatus.className = 'v ok';
+                if (isProVIP()) {
+                    vipStatus.textContent = '专业版 VIP'; vipStatus.className = 'v pro';
+                    comboStatus.textContent = '已启用 (PRO)'; comboStatus.className = 'v ok';
+                } else {
+                    vipStatus.textContent = '标准版 VIP'; vipStatus.className = 'v ok';
+                    comboStatus.textContent = '已禁用 (需 PRO)'; comboStatus.className = 'v no';
+                }
                 vipExpire.textContent = vipExpireText || '已激活';
-                comboStatus.textContent = '已启用'; comboStatus.className = 'v ok';
             } else {
                 vipStatus.textContent = '未解锁'; vipStatus.className = 'v no';
                 vipExpire.textContent = '--';
-                comboStatus.textContent = '已禁用'; comboStatus.className = 'v no';
+                comboStatus.textContent = '已禁用 (需 PRO)'; comboStatus.className = 'v no';
             }
         }
 
@@ -979,12 +1018,12 @@
             document.getElementById('detailCardsBody').classList.toggle('vip-blur', contentLockedByLogin);
             document.getElementById('detailLoginOverlay').classList.toggle('show', contentLockedByLogin);
 
-            const comboLocked = evenLocked || !isVIP;
+            const comboLocked = evenLocked || !isProVIP();
             document.getElementById('comboLockContent').classList.toggle('vip-blur', comboLocked);
             document.getElementById('comboVipOverlay').classList.toggle('show', comboLocked);
             document.getElementById('comboLockDesc').textContent = evenLocked
                 ? '本期为双数期，组合过滤与智能推荐已全部锁定，开通 VIP 后使用。'
-                : '单期免费用户已禁用组合过滤，请升级 VIP 后使用。';
+                : (isVIP ? '当前为标准版卡密，组合过滤仅限专业版（pro）卡密使用。' : '免费用户已禁用组合过滤，请升级专业版 VIP 后使用。');
 
             ['lockStrategy', 'lockPeriod', 'lockCount'].forEach(id => {
                 const el = document.getElementById(id);
@@ -998,10 +1037,12 @@
         }
 
         function parseVerifyData(data) {
-            if (!data || typeof data !== 'object') return { ok: false, message: '卡密无效', expire: '' };
+            if (!data || typeof data !== 'object') return { ok: false, message: '卡密无效', expire: '', plan: 'standard' };
             const ok = data.success === true || data.ok === true || data.valid === true || data.code === 0 || data.code === 200;
             const expire = data.expire || data.expires || data.expireAt || data.expired_at || data.end_time || '';
-            return { ok, message: data.message || data.msg || (ok ? '验证成功' : '卡密无效或已过期'), expire };
+            const rawPlan = data.plan ?? data.tier ?? data.level ?? data.card?.plan ?? data.card?.tier ?? data.card?.level ?? 'standard';
+            const plan = (Number(rawPlan) >= 2) ? 'pro' : normalizePlan(rawPlan);
+            return { ok, message: data.message || data.msg || (ok ? '验证成功' : '卡密无效或已过期'), expire, plan };
         }
 
         async function verifyCard(fromModal) {
@@ -1017,14 +1058,19 @@
                 const data = await res.json().catch(() => ({}));
                 const r = parseVerifyData(data);
                 if (res.ok && r.ok) {
-                    localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify({ card, expire: r.expire, username: currentUser.username }));
+                    localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify({
+                        card,
+                        expire: r.expire,
+                        plan: r.plan,
+                        username: currentUser.username
+                    }));
                     loadVipState();
                     document.getElementById('vipModal').classList.remove('show');
                     input.value = '';
                     refreshMePage();
                     applyLocks();
                     renderDashboard();
-                    showToast('✅ ' + r.message, 'success');
+                    showToast(`✅ ${r.message}（${isProVIP() ? '专业版' : '标准版'}）`, 'success');
                 } else {
                     showToast('❌ ' + r.message, 'error');
                 }
@@ -1149,13 +1195,13 @@
             }).join('');
         }
 
-        function blockComboIfFree() {
+        function blockComboIfNotPro() {
             if (currentIsEvenPeriod && !isVIP) { applyLocks(); openVIP('双数期全部功能仅限 VIP 查看使用。'); return true; }
-            if (!isVIP) { applyLocks(); openVIP('单期免费用户已禁用组合过滤。'); return true; }
+            if (!isProVIP()) { applyLocks(); openVIP('组合过滤仅限专业版（pro）卡密使用。'); return true; }
             return false;
         }
         function onComboCheckChange() {
-            if (blockComboIfFree()) {
+            if (blockComboIfNotPro()) {
                 document.querySelectorAll('.kill-checkbox-input').forEach(cb => cb.checked = false);
                 return;
             }
@@ -1179,35 +1225,35 @@
             el.innerHTML = `<div class="combo-summary">已杀：<b>${st.names.join(' + ')}</b> · 剩余 <b>${st.remaining.length}</b> 码</div><div class="result-balls">${st.remaining.map(n=>`<span class="result-ball ${getWaveClass(n)}">${n<10?'0'+n:n}</span>`).join('')}</div><button class="combo-copy-btn" onclick="copyComboResult()">📋 复制结果</button>`;
         }
         function copyComboResult() {
-            if (blockComboIfFree()) return;
+            if (blockComboIfNotPro()) return;
             const st = computeComboState();
             if (!st) return;
             copyToClipboard(`第 ${currentReportData.period} 期组合过滤\n已杀：${st.names.join(' + ')}\n剩余：${st.remaining.join(' ')}`, '✅ 已复制');
         }
-        function executeComboFilter() { if (!blockComboIfFree()) updateComboResult(); }
+        function executeComboFilter() { if (!blockComboIfNotPro()) updateComboResult(); }
         function recommendTop(k) {
-            if (blockComboIfFree()) return;
+            if (blockComboIfNotPro()) return;
             const top = currentRenderList.map((it,idx)=>({idx,r:it.stats.hits/currentTestLen})).sort((a,b)=>b.r-a.r).slice(0,k).map(x=>x.idx);
             applyCombo(top);
         }
-        function clearCombo() { if (!blockComboIfFree()) applyCombo([]); }
+        function clearCombo() { if (!blockComboIfNotPro()) applyCombo([]); }
         function applyCombo(idxs) {
-            if (blockComboIfFree()) return;
+            if (blockComboIfNotPro()) return;
             const set = new Set(idxs);
             document.querySelectorAll('.kill-checkbox-input').forEach(cb => cb.checked = set.has(parseInt(cb.dataset.idx, 10)));
             onComboCheckChange();
         }
         function renderComboRecommendation() {
             const el = document.getElementById('comboRecommendList');
-            if (!isVIP || currentIsEvenPeriod) { el.innerHTML = ''; return; }
+            if (!isProVIP() || currentIsEvenPeriod) { el.innerHTML = ''; return; }
             el.innerHTML = currentRenderList.slice(0, 8).map((it, idx) => `<div class="combo-rec-item" onclick="applyCombo([${idx}])"><div class="combo-rec-rank">#${idx+1}</div><div class="combo-rec-info"><div class="combo-rec-name">${it.title}</div><div class="combo-rec-meta">胜率 <b>${((it.stats.hits/currentTestLen)*100).toFixed(1)}%</b></div></div><div class="combo-rec-apply">应用</div></div>`).join('');
         }
 
         function handleStrategyChange() {
             const sel = document.getElementById('selStrategy');
-            if (sel.value === 'auto' && !isVIP) {
+            if (sel.value === 'auto' && !isProVIP()) {
                 sel.value = lastValidStrategy;
-                openVIP('单期免费用户已禁用 AI 智能寻优，已回退至基础档位。');
+                openVIP('AI 智能寻优仅限专业版（pro）卡密使用，已回退至基础档位。');
                 return;
             }
             lastValidStrategy = sel.value;
@@ -1246,9 +1292,9 @@
         async function startScan() {
             if (currentIsEvenPeriod && !isVIP) { applyLocks(); openVIP('双数期全部功能仅限 VIP 查看使用。'); return; }
             const sel = document.getElementById('selStrategy');
-            if (sel.value === 'auto' && !isVIP) {
+            if (sel.value === 'auto' && !isProVIP()) {
                 sel.value = lastValidStrategy;
-                openVIP('单期免费用户已禁用 AI 智能寻优，已回退至基础档位。');
+                openVIP('AI 智能寻优仅限专业版（pro）卡密使用，已回退至基础档位。');
                 renderDashboard();
                 return;
             }
@@ -1271,7 +1317,7 @@
             applyLocks();
 
             const sel = document.getElementById('selStrategy');
-            const strategy = (sel.value === 'auto' && !isVIP) ? (sel.value = lastValidStrategy) : (sel.value === 'auto' ? 'miss' : sel.value);
+            const strategy = (sel.value === 'auto' && !isProVIP()) ? (sel.value = lastValidStrategy) : (sel.value === 'auto' ? 'miss' : sel.value);
             const testLen = Math.min(parseInt(document.getElementById('selPeriod').value, 10) || 50, Math.max(10, SEQ.length - 10));
             const count = parseInt(document.getElementById('selCount').value, 10) || 1;
             const start = Math.max(10, SEQ.length - testLen);
