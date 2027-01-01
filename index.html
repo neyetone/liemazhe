@@ -231,7 +231,7 @@
   <div class="topbar">
     <div class="brand">
       <span class="mono-icon" style="width:28px;height:28px;border-radius:9px;" id="brandIcon"></span>
-      <span>猎码者ai</span>
+      <span>猎码者ai六合助手</span>
       <span class="period-chip" id="periodChip">第 -- 期</span>
     </div>
     <div class="top-right">
@@ -383,8 +383,8 @@
       <div class="black-card-pts" id="minePts">0 积分</div>
       <div class="black-card-sub" id="mineSub">当前未登录 · 登录后可查看积分与已购策略</div>
       <div class="share-bar">
-        <button class="btn-dark-main" onclick="shareApp()">立即分享</button>
-        <button class="btn-light-sub" onclick="copyShareLink()">复制链接</button>
+        <button class="btn-dark-main" onclick="shareApp()"></button>
+        <button class="btn-light-sub" onclick="copyShareLink()"></button>
       </div>
     </div>
 
@@ -810,8 +810,8 @@ function logout() { localStorage.removeItem(SESSION_KEY); aiBest = null; renderA
 function copyShareLink() { navigator.clipboard?.writeText(location.href); toast('已复制链接'); }
 function copyTg() { navigator.clipboard?.writeText(TG_HANDLE); toast('已复制 ' + TG_HANDLE); }
 function shareApp() {
-  const text = `猎码者积分版（第 ${NEXT_PERIOD} 期）：注册送20积分，组合包50积分立省60积分。客服 ${TG_HANDLE} ${location.href}`;
-  if (navigator.share) navigator.share({ title: '猎码者积分版', text, url: location.href }).catch(()=>{});
+  const text = `猎码者AI六合助手（第 ${NEXT_PERIOD} 期）：注册送20积分，组合包50积分立省60积分。客服 ${TG_HANDLE} ${location.href}`;
+  if (navigator.share) navigator.share({ title: '猎码者ai六助手版', text, url: location.href }).catch(()=>{});
   else { navigator.clipboard?.writeText(text); toast('已复制分享文案'); }
 }
 function copyResults() {
