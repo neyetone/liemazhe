@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>猎码者· AI-v4.1 旗舰版</title>
+<title>猎码者· AI 杀号v4.5旗舰版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -764,8 +764,8 @@
                     <circle cx="12" cy="12" r="3" fill="currentColor"/>
                 </svg>
             </div>
-            <span class="main-name">猎码者</span>
-            <span class="sub-name">v4.4 旗舰</span>
+            <span class="main-name">猎码者AI六合助手</span>
+            <span class="sub-name">v4.5</span>
         </div>
         <div class="top-right">
             <span class="vip-pill normal" id="topVipBadge">普通会员</span>
@@ -855,7 +855,7 @@
                 </div>
                 <div class="module-main">
                     <div class="module-title-line">
-                        <span class="module-title">组合包全集（12 项）</span>
+                        <span class="module-title">模型策略组合包（12 项）一次</span>
                         <span class="period-chip" id="bundlePeriodChip">第 -- 期</span>
                     </div>
                     <div class="module-desc">单买 12 项 60 + 寻优 10 + 长周期 40 = 原价 110 积分</div>
@@ -866,7 +866,7 @@
                 </div>
             </div>
             <div class="feature-tags">
-                <span class="feature-tag">12 项全解锁</span>
+                <span class="feature-tag">12 项模型全解锁</span>
                 <span class="feature-tag">自动挑最优周期</span>
                 <span class="feature-tag">AI 寻优免扣</span>
                 <span class="feature-tag">交叉剩码过滤</span>
@@ -875,7 +875,7 @@
                 <span id="bundleBuyState">未购买</span>
                 <span>6,812 人已解锁</span>
             </div>
-            <button class="btn-gold-main" id="btnBundle" onclick="buyBundle()">打包解锁组合包（50 积分）</button>
+            <button class="btn-gold-main" id="btnBundle" onclick="buyBundle()">运行解锁组合包（50 积分）</button>
         </div>
 
         <div class="sec-head">
@@ -936,7 +936,7 @@
                 <span class="sec-head-sub">一键应用策略</span>
             </div>
             <div style="font-size:11px;color:var(--text-2);margin-bottom:4px;">
-                覆盖 3 项精选 / 5 项稳健 / 8 项高覆盖 / 12 项模型组合包，点击右侧按钮自动勾选并交叉过滤。
+                覆盖 3 项精选 / 5 项稳健 / 8 项高覆盖 / 12 项全集组合，点击右侧按钮自动勾选并交叉过滤。
             </div>
 
             <div class="combo-tier-tabs" id="comboTierTabs">
@@ -969,7 +969,7 @@
             <div class="guide-sec">
                 <div class="guide-title"><span class="guide-num">02</span> 解锁规则</div>
                 <ul class="guide-list">
-                    <li>新注册账号自动赠送 20 积分，切号/退出会自动清理本地缓存</li>
+                    <li>新注册账号注册送 0 积分，首次核销卡密成功后额外赠送 20 新人积分</li>
                     <li>余额 &gt; 0 或已核销卡密显示「积分 VIP」，已购组合包显示「组合包 PRO」</li>
                     <li>积分不足时请先核销卡密或联系客服充值</li>
                 </ul>
@@ -983,8 +983,8 @@
         </div>
 
         <div style="padding: 0 2px 12px;">
-            <a href="https://t.me/neyetone" target="_blank" class="btn-tg-gold">联系客服 · @neyetone</a>
-            <button class="btn-tg-dark" onclick="copyTg()">复制 TG 客服号（@neyetone）</button>
+            <a href="https://t.me/lmzai998" target="_blank" class="btn-tg-gold">联系客服 · @lmzai998</a>
+            <button class="btn-tg-dark" onclick="copyTg()">复制 TG 客服号（@lmzai998）</button>
         </div>
     </div>
 
@@ -1009,12 +1009,12 @@
         </div>
 
         <div class="me-card">
-            <div style="font-size:12px;color:var(--gold);margin-bottom:10px;font-weight:900;">注册 / 登录（新注册送 20 积分）</div>
+            <div style="font-size:12px;color:var(--gold);margin-bottom:10px;font-weight:900;">注册 / 登录（首次核销卡密送 20 积分）</div>
             <input type="text" id="authUser" class="auth-input" placeholder="输入用户名" autocomplete="username">
-            <input type="password" id="authPass" class="auth-input" placeholder="输入密码" autocomplete="current-password">
+            <input type="password" id="authPass" class="auth-input" placeholder="输入密码（至少4位）" autocomplete="current-password">
             <div class="row-2">
                 <button class="btn-gold-main" style="margin-bottom:0;" onclick="submitAuth('login')">登录</button>
-                <button class="btn-ghost" onclick="submitAuth('register')">注册送20分</button>
+                <button class="btn-ghost" onclick="submitAuth('register')">注册</button>
             </div>
         </div>
 
@@ -1023,7 +1023,7 @@
         </div>
 
         <div style="font-size:10px;color:var(--dim);text-align:center;padding:8px 10px 20px;font-family:var(--mono);line-height:1.7;">
-            ⚠️ 免责声明：以上统计分析仅供研究参考，不构成任何实质性建议。TG：@neyetone
+            ⚠️ 免责声明：以上统计分析仅供研究参考，不构成任何实质性建议。TG：@lmzai998
         </div>
     </div>
 </div>
@@ -1070,8 +1070,8 @@
 <script>
     const API_URL = 'https://eagle-auth.vivibeauty01.workers.dev';
     const DATA_URL = 'https://neyetone.github.io/macsha/history.json';
-    const SESSION_KEY = 'eagle_v44_session';
-    const DEVICE_KEY = 'eagle_v44_device';
+    const SESSION_KEY = 'eagle_v45_session';
+    const DEVICE_KEY = 'eagle_v45_device';
     const COST_SINGLE = 5, COST_BUNDLE = 50, COST_AI = 10;
 
     const zodiacToNumbers={"鼠":[7,19,31,43],"牛":[6,18,30,42],"虎":[5,17,29,41],"兔":[4,16,28,40],"龙":[3,15,27,39],"蛇":[2,14,26,38],"马":[1,13,25,37,49],"羊":[12,24,36,48],"猴":[11,23,35,47],"鸡":[10,22,34,46],"狗":[9,21,33,45],"猪":[8,20,32,44]};
@@ -1117,18 +1117,17 @@
         return id;
     }
     function getUser() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } }
-    function stateKey() { const u = getUser(); return u ? `eagle_v44_state_${NEXT_PERIOD}_${u.username}` : ''; }
-    function logKey() { const u = getUser(); return u ? `eagle_v44_logs_${u.username}` : ''; }
+    function stateKey() { const u = getUser(); return u ? `eagle_v45_state_${NEXT_PERIOD}_${u.username}` : ''; }
+    function logKey() { const u = getUser(); return u ? `eagle_v45_logs_${u.username}` : ''; }
 
     function loadState() {
-        const def = { points: 0, bundle: false, unlocked: [], periods: [30, 50], bestPeriod: null, cardVip: false };
+        const def = { points: 0, bundle: false, unlocked: [], periods: [30, 50], bestPeriod: null, cardVip: false, newbieBonusClaimed: false };
         const k = stateKey();
         if (!k) return def;
         try { return { ...def, ...(JSON.parse(localStorage.getItem(k) || 'null') || {}) }; } catch { return def; }
     }
     function saveState(st) { const k = stateKey(); if (k) localStorage.setItem(k, JSON.stringify(st)); }
 
-    /* ========== 增强 API 请求：超时 + 错误细分 + 兼容响应 ========== */
     async function apiFetch(path, options = {}, timeoutMs = 12000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1157,7 +1156,6 @@
             if (err.name === 'AbortError') {
                 return { ok: false, status: 0, data: {}, message: '请求超时，请检查网络' };
             }
-            // CORS / 断网 / 接口被拦截 → 返回明确标记，便于离线降级
             return { ok: false, status: -1, data: {}, message: '接口暂不可达', networkError: true };
         } finally {
             clearTimeout(timer);
@@ -1524,7 +1522,7 @@
         if (!state) return showToast('请先生成组合结果', 'error');
         if (!state.allOwned) return showToast('请先解锁所选模型后再复制结果', 'error');
         const balls = state.remaining.map(n => n<10?'0'+n:n).join(' ');
-        const text = `猎码者 v4.4 · 第 ${NEXT_PERIOD} 期组合过滤\n已杀：${state.names.join(' + ')}\n平均胜率：${state.ratePct}% · 剩余 ${state.remaining.length} 码\n${balls}`;
+        const text = `猎码者 v4.5 · 第 ${NEXT_PERIOD} 期组合过滤\n已杀：${state.names.join(' + ')}\n平均胜率：${state.ratePct}% · 剩余 ${state.remaining.length} 码\n${balls}`;
         navigator.clipboard?.writeText(text).then(() => showToast('✅ 组合过滤结果已复制', 'success')).catch(() => showToast('复制失败', 'error'));
     }
 
@@ -1647,7 +1645,7 @@
                         <span class="combo-rec-rank">#${i+1}</span>
                         <div>
                             <div class="combo-rec-name">${names}</div>
-                            <div class="combo-rec-meta">平均胜率 <b>${c.rate.toFixed(1)}%</b> · 剩余 <b>${c.remainCount}</b> 码</div>
+                            <div class="combo-rec-meta">单模型平均胜率 <b>${c.rate.toFixed(1)}%</b> · 剩余 <b>${c.remainCount}</b> 码</div>
                         </div>
                     </div>
                     <button class="combo-rec-apply" onclick="applyCombo([${c.idxs.join(',')}], true)">一键应用</button>
@@ -1764,7 +1762,7 @@
         document.getElementById('topPts').textContent = `${pts} 积分`;
 
         const btnB = document.getElementById('btnBundle');
-        btnB.textContent = st.bundle ? `✓ 已解锁组合包 PRO（${st.bestPeriod || ''}期）` : '打包解锁组合包（50 积分）';
+        btnB.textContent = st.bundle ? `✓ 已解锁模型组合包 PRO（${st.bestPeriod || ''}期）` : '打包解锁组合包（50 积分）';
         btnB.className = 'btn-gold-main ' + (st.bundle ? 'owned' : '');
         document.getElementById('bundleBuyState').textContent = st.bundle ? '已购买 · 永久有效' : '未购买';
         document.getElementById('aiFreeTag').textContent = st.bundle ? '组合包内免扣' : '单次扣 10 积分';
@@ -1857,7 +1855,7 @@
 
                 <div class="model-foot-meta">
                     <span>命中 ${item.stats.hits}/${actualTestLen}</span>
-                    <span>1,420 人使用</span>
+                    <span>1,173 人使用</span>
                 </div>
 
                 ${unlocked ? `
@@ -1902,10 +1900,10 @@
         const lines = d.list.map((it, i) => `${i+1}. ${it.title} · ${((it.stats.hits/d.testLen)*100).toFixed(1)}% · ${it.val.join(', ')}`);
         const comboState = computeComboState();
         const comboStr = comboState && comboState.allOwned ? `\n组合过滤：${comboState.names.join(' + ')}（剩 ${comboState.remaining.length} 码：${comboState.remaining.map(n=>n<10?'0'+n:n).join(' ')}）` : '';
-        navigator.clipboard?.writeText(`猎码者 v4.4 · 第 ${d.period} 期\n` + lines.join('\n') + comboStr).then(() => showToast('✅ 报告已复制', 'success'));
+        navigator.clipboard?.writeText(`猎码者 v4.5 · 第 ${d.period} 期\n` + lines.join('\n') + comboStr).then(() => showToast('✅ 报告已复制', 'success'));
     }
 
-    /* ========== 修复版：登录 / 注册（含接口降级兜底） ========== */
+    /* ========== 防白嫖版：注册送 0 分，首次核销补 20 分，无离线送分 ========== */
     async function submitAuth(mode) {
         const username = document.getElementById('authUser').value.trim();
         const password = document.getElementById('authPass').value.trim();
@@ -1920,7 +1918,6 @@
             body: JSON.stringify(payload)
         });
 
-        // 远端成功
         if (result.ok && result.data && result.data.success !== false) {
             const d = result.data;
             localStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -1930,57 +1927,23 @@
             }));
             const st = loadState();
             if (typeof d.points === 'number') st.points = d.points;
-            else if (mode === 'register' && st.points === 0) st.points = 20;
             saveState(st);
-            addRunLog(mode === 'register' ? '新用户注册赠礼' : '账号登录', 0, `当前余额 ${st.points} 分`);
+            addRunLog(mode === 'register' ? '新账号注册' : '账号登录', 0,
+                mode === 'register' ? '注册送 0 分，首次核销卡密额外 +20' : `当前余额 ${st.points} 分`);
             renderDashboard();
             switchTab('predict');
-            showToast(mode === 'register' ? '✅ 注册成功，已送 20 积分' : '✅ 登录成功', 'success');
+            showToast(mode === 'register' ? '✅ 注册成功，首次核销卡密额外送 20 积分' : '✅ 登录成功', 'success');
             return;
         }
 
-        // 远端明确返回业务错误（如密码错误）→ 直接提示
         if (result.status > 0 && result.ok === false) {
             showToast('❌ ' + (result.message || '认证失败'), 'error');
             return;
         }
 
-        // 远端不可达 / CORS / 超时 → 本地离线兜底（方便调试，不卡死）
+        // 接口不可达：不再离线注册送分，避免白嫖漏洞
         if (result.networkError || result.status === 0) {
-            const localUsersKey = 'eagle_v44_local_users';
-            let users = {};
-            try { users = JSON.parse(localStorage.getItem(localUsersKey) || '{}'); } catch { users = {}; }
-
-            if (mode === 'register') {
-                if (users[username]) {
-                    showToast('本地账号已存在，请直接登录', 'error');
-                    return;
-                }
-                users[username] = { password, points: 20 };
-                localStorage.setItem(localUsersKey, JSON.stringify(users));
-                localStorage.setItem(SESSION_KEY, JSON.stringify({ username, token: 'local_' + Date.now(), offline: true }));
-                const st = loadState();
-                st.points = 20;
-                saveState(st);
-                addRunLog('离线注册赠礼', 0, '赠送 20 积分');
-                renderDashboard();
-                switchTab('predict');
-                showToast('✅ 离线模式注册成功，已送 20 积分', 'success');
-            } else {
-                const rec = users[username];
-                if (!rec || rec.password !== password) {
-                    showToast('❌ 接口不可达且本地账号校验失败，请检查账号或网络', 'error');
-                    return;
-                }
-                localStorage.setItem(SESSION_KEY, JSON.stringify({ username, token: 'local_' + Date.now(), offline: true }));
-                const st = loadState();
-                if (st.points === 0 && typeof rec.points === 'number') st.points = rec.points;
-                saveState(st);
-                addRunLog('离线模式登录', 0, `当前余额 ${st.points} 分`);
-                renderDashboard();
-                switchTab('predict');
-                showToast('✅ 离线模式登录成功', 'success');
-            }
+            showToast('❌ 认证服务暂不可达，请稍后重试或联系客服 @lzmai998', 'error');
             return;
         }
 
@@ -2001,15 +1964,20 @@
         if (result.ok && result.data && result.data.success !== false) {
             const d = result.data;
             const st = loadState();
+            const wasNewbie = !st.newbieBonusClaimed;
             const added = typeof d.points === 'number' ? d.points : st.points + 30;
-            const diff = Math.max(0, added - st.points);
-            st.points = added;
+            let bonus = 0;
+            if (wasNewbie && d.newbieBonus !== false) {
+                bonus = 20;
+                st.newbieBonusClaimed = true;
+            }
+            st.points = added + bonus;
             st.cardVip = true;
             saveState(st);
             input.value = '';
-            addRunLog('卡密核销到账', 0, `+${diff || 30}分`);
+            addRunLog('卡密核销到账', 0, `+${Math.max(0, added - st.points + bonus)}分${bonus ? '（含新人礼20分）' : ''}`);
             renderDashboard();
-            showToast('✅ 核销成功', 'success');
+            showToast(bonus ? '✅ 核销成功，额外赠送 20 新人积分' : '✅ 核销成功', 'success');
             return;
         }
 
@@ -2018,15 +1986,7 @@
             return;
         }
 
-        // 离线兜底演示核销
-        const st = loadState();
-        st.points += 50;
-        st.cardVip = true;
-        saveState(st);
-        input.value = '';
-        addRunLog('离线卡密核销', 0, '+50分');
-        renderDashboard();
-        showToast('✅ 离线模式核销成功 +50 积分', 'success');
+        showToast('❌ 核销服务暂不可达，请稍后重试或联系客服 @lmzai998', 'error');
     }
 
     function logoutAccount() {
