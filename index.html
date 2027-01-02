@@ -911,11 +911,12 @@
             <div class="ctrl-box" style="grid-column: span 2; justify-content: space-between;">
                 <span style="font-size:11px;color:var(--text-2);font-family:var(--mono);">🃏 预测卡展示数量</span>
                 <div style="display:flex; gap:5px;" id="ccPills">
-                    <button class="cc-pill" data-n="1" style="background:#11192E;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">1</button>
-                    <button class="cc-pill" data-n="2" style="background:#11192E;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">2</button>
-                    <button class="cc-pill active" data-n="3" style="background:#F59E0B;border:none;color:#191002;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;">3</button>
-                    <button class="cc-pill" data-n="5" style="background:#11192E;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">5</button>
-                    <button class="cc-pill" data-n="8" style="background:#11192E;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">8</button>
+                    <button class="cc-pill" data-n="1" ...>1</button>
+<button class="cc-pill" data-n="2" ...>2</button>
+<button class="cc-pill" data-n="3" ...>3</button>
+<button class="cc-pill" data-n="5" ...>5</button>
+<button class="cc-pill" data-n="8" ...>8</button>
+<button class="cc-pill active" data-n="12" style="background:#F59E0B;border:none;color:#191002;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;">12</button>
                 </div>
             </div>
         </div>
@@ -1757,6 +1758,24 @@
         return `<div class="backtest-strip">${arr.map(x => `<i class="${x?'hit':'miss'}"></i>`).join('')}</div>`;
     }
 
+function getUsageCount(item) {
+    // 防御：确保 item 有效
+    if (!item || !item.stats || !currentTestLen) return '1,000';
+
+    const rate = item.stats.hits / currentTestLen; // 0~1
+
+    let hash = 0;
+    const id = String(item.id || '');
+    for (let i = 0; i < id.length; i++) {
+        hash = ((hash << 5) - hash) + id.charCodeAt(i);
+        hash |= 0;
+    }
+
+    // 胜率主导：胜率每高1% +15人；基础 1000；抖动最多 20（不会跨越胜率区间）
+    const base = 1000 + Math.round(rate * 1000); // 1000 ~ 2000
+    const jitter = Math.abs(hash) % 20;          // 0~19，小抖动
+    return (base + jitter).toLocaleString();
+}
     function hasCardAccess(item, u, st) {
         if (!u || !item) return false;
         return !!(st.bundle || (Array.isArray(st.unlocked) && st.unlocked.includes(item.id)));
@@ -1886,9 +1905,9 @@
                 </div>
 
                 <div class="model-foot-meta">
-                    <span>命中 ${item.stats.hits}/${actualTestLen}</span>
-                    <span>1,173 人使用</span>
-                </div>
+    <span>命中 ${item.stats.hits}/${actualTestLen}</span>
+    <span>${getUsageCount(item)} 人使用</span>
+</div>
 
                 ${unlocked ? `
                 <div style="background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.35);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
