@@ -1894,33 +1894,59 @@
         renderRunLogs();
     }
 
-        function generateShareReport() {
+            function generateShareReport() {
         if (!currentReportData) return showToast('暂无报告', 'error');
         const d = currentReportData;
         const u = getUser();
         const st = loadState();
 
         let lockedCount = 0;
+        let totalHits = 0;
+        let totalSamples = 0;
+
         const lines = d.list.map((it, i) => {
             const owned = hasCardAccess(it, u, st);
             if (!owned) lockedCount++;
-            const rate = ((it.stats.hits / d.testLen) * 100).toFixed(1);
-            const valText = owned ? it.val.join(', ') : '🔒 未解锁（5分）';
-            return `${i + 1}. ${it.title} · ${rate}% · ${valText}`;
+
+            const hits = it.stats.hits;
+            const maxWin = it.stats.maxWin;
+            const maxLoss = it.stats.maxLoss;
+            const rate = ((hits / d.testLen) * 100).toFixed(1);
+
+            totalHits += hits;
+            totalSamples += d.testLen;
+
+            const killText = owned ? it.val.join(', ') : '🔒 未解锁（5分）';
+            return [
+                `${i + 1}. ${it.title}`,
+                `   胜率 ${rate}% · 命中 ${hits}/${d.testLen}期 · 最大连对 ${maxWin} · 最大连黑 ${maxLoss}`,
+                `   杀号：${killText}`
+            ].join('\n');
         });
 
+        const avgRate = totalSamples ? ((totalHits / totalSamples) * 100).toFixed(1) : '0.0';
         const comboState = computeComboState();
         const comboStr = comboState && comboState.allOwned
-            ? `\n组合过滤：${comboState.names.join(' + ')}（剩 ${comboState.remaining.length} 码：${comboState.remaining.map(n => n < 10 ? '0' + n : n).join(' ')}）`
+            ? `\n\n🎯 组合过滤：${comboState.names.join(' + ')}\n平均胜率 ${comboState.ratePct}% · 剩 ${comboState.remaining.length} 码：${comboState.remaining.map(n => n < 10 ? '0' + n : n).join(' ')}`
             : '';
 
-        const text = `猎码者 v4.5 · 第 ${d.period} 期\n` + lines.join('\n') + comboStr;
+        const header = [
+            `📊 猎码者 v4.5 · 第 ${d.period} 期回测报告`,
+            `回测周期：${d.testLen} 期 | 杀号档位：杀 ${d.count} | 整体均胜率：${avgRate}%`,
+            `────────────────────`
+        ].join('\n');
+
+        const footer = `\n────────────────────\n⚠️ 统计分析仅供研究参考 · 客服 @lmzai998`;
+        const text = `${header}\n${lines.join('\n')}${comboStr}${footer}`;
+
         navigator.clipboard?.writeText(text).then(() => {
             showToast(
-                lockedCount > 0 ? `✅ 已复制（已隐藏 ${lockedCount} 项未解锁结果）` : '✅ 报告已复制',
+                lockedCount > 0
+                    ? `✅ 详细报告已复制（已隐藏 ${lockedCount} 项未解锁号码）`
+                    : '✅ 详细报告已复制',
                 'success'
             );
-        });
+        }).catch(() => showToast('复制失败，请检查剪贴板权限', 'error'));
     }
 
     /* ========== 防白嫖版：注册送 0 分，首次核销补 20 分，无离线送分 ========== */
