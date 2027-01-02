@@ -332,6 +332,30 @@
         padding: 4px 9px; border-radius: 9px;
         white-space: nowrap;
     }
+    .price-tag-single {
+        display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+        flex-shrink: 0;
+    }
+    .price-tag-single .original {
+        font-family: var(--mono); font-size: 9px; color: var(--dim);
+        text-decoration: line-through; white-space: nowrap;
+    }
+    .price-tag-single .promo {
+        font-family: var(--mono); font-size: 11px; font-weight: 900;
+        color: var(--gold);
+        background: rgba(255, 209, 102, 0.1);
+        border: 1px solid var(--gold-line);
+        padding: 4px 9px; border-radius: 9px;
+        white-space: nowrap;
+        display: flex; align-items: center; gap: 4px;
+    }
+    .promo-badge {
+        font-size: 8px; font-weight: 800;
+        background: var(--gold); color: #191002;
+        padding: 1px 4px; border-radius: 4px;
+        letter-spacing: 0.3px;
+    }
+
     .stat-grid-4 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -1832,6 +1856,14 @@
             const unlocked = hasCardAccess(item, u, st);
             const rate = ((item.stats.hits / actualTestLen) * 100).toFixed(1);
             const isTop = i === 0;
+            // 价格展示优化：未解锁时显示原价8积分 + 限时尝鲜价5积分
+            const priceHtml = unlocked
+                ? `<div class="model-price-tag">已解锁</div>`
+                : `<div class="price-tag-single">
+                        <span class="original">原价 8 积分</span>
+                        <span class="promo"><span class="promo-badge">限时</span> 5 积分</span>
+                   </div>`;
+
             return `
             <div class="model-card ${parseFloat(rate) >= 92 || isTop ? 'core' : ''}">
                 <div class="model-top">
@@ -1843,7 +1875,7 @@
                         </div>
                         <div class="model-sub">${item.isF5 ? '五码遗漏矩阵' : (item.isF10 ? '十码遗漏矩阵' : '12 项杀号遗漏模型')}</div>
                     </div>
-                    <div class="model-price-tag">${unlocked ? '已解锁' : '5 积分'}</div>
+                    ${priceHtml}
                 </div>
 
                 <div class="stat-grid-4">
@@ -1894,7 +1926,7 @@
         renderRunLogs();
     }
 
-            function generateShareReport() {
+    function generateShareReport() {
         if (!currentReportData) return showToast('暂无报告', 'error');
         const d = currentReportData;
         const u = getUser();
