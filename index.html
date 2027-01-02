@@ -805,10 +805,10 @@
             <span class="period-tip" id="periodCostTip">当前周期：50 期（需 0 积分）</span>
             <div style="display:flex; gap:4px;">
                 <select id="selCount" style="background:#0A1020;border:1px solid rgba(255,255,255,0.14);color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-family:var(--mono);">
-                    <option value="1">杀 1</option>
-                    <option value="2">杀 2</option>
-                    <option value="3" selected>杀 3</option>
-                </select>
+    <option value="1" selected>杀 1</option>
+    <option value="2">杀 2</option>
+    <option value="3">杀 3</option>
+</select>
             </div>
         </div>
 
@@ -1894,13 +1894,33 @@
         renderRunLogs();
     }
 
-    function generateShareReport() {
+        function generateShareReport() {
         if (!currentReportData) return showToast('暂无报告', 'error');
         const d = currentReportData;
-        const lines = d.list.map((it, i) => `${i+1}. ${it.title} · ${((it.stats.hits/d.testLen)*100).toFixed(1)}% · ${it.val.join(', ')}`);
+        const u = getUser();
+        const st = loadState();
+
+        let lockedCount = 0;
+        const lines = d.list.map((it, i) => {
+            const owned = hasCardAccess(it, u, st);
+            if (!owned) lockedCount++;
+            const rate = ((it.stats.hits / d.testLen) * 100).toFixed(1);
+            const valText = owned ? it.val.join(', ') : '🔒 未解锁（5分）';
+            return `${i + 1}. ${it.title} · ${rate}% · ${valText}`;
+        });
+
         const comboState = computeComboState();
-        const comboStr = comboState && comboState.allOwned ? `\n组合过滤：${comboState.names.join(' + ')}（剩 ${comboState.remaining.length} 码：${comboState.remaining.map(n=>n<10?'0'+n:n).join(' ')}）` : '';
-        navigator.clipboard?.writeText(`猎码者 v4.5 · 第 ${d.period} 期\n` + lines.join('\n') + comboStr).then(() => showToast('✅ 报告已复制', 'success'));
+        const comboStr = comboState && comboState.allOwned
+            ? `\n组合过滤：${comboState.names.join(' + ')}（剩 ${comboState.remaining.length} 码：${comboState.remaining.map(n => n < 10 ? '0' + n : n).join(' ')}）`
+            : '';
+
+        const text = `猎码者 v4.5 · 第 ${d.period} 期\n` + lines.join('\n') + comboStr;
+        navigator.clipboard?.writeText(text).then(() => {
+            showToast(
+                lockedCount > 0 ? `✅ 已复制（已隐藏 ${lockedCount} 项未解锁结果）` : '✅ 报告已复制',
+                'success'
+            );
+        });
     }
 
     /* ========== 防白嫖版：注册送 0 分，首次核销补 20 分，无离线送分 ========== */
